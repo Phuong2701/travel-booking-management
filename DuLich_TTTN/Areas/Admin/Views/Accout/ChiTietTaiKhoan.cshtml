@@ -1,0 +1,118 @@
+﻿@model DuLich_TTTN.Models.TaiKhoan
+
+@{
+    ViewBag.Title = "ChiTietTaiKhoan";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    var dsChucNang = new DuLich_TTTN.Models.DuLichTTTNEntities().ChucNangs.ToList();
+}
+
+<div class="container" style="padding:120px;float:right">
+
+    <h2>Chi tiết tài khoản</h2>
+
+    <p>
+        @Html.ActionLink("Create New", "Create")
+    </p>
+    <div class="col-4" style="float:left;">
+        <dl class="table">
+            <dt>
+                @Html.DisplayNameFor(model => model.MatKhau)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.MatKhau)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.TenHienThi)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.TenHienThi)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Email)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Email)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.SoDienThoai)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.SoDienThoai)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Active)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Active)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.HinhAnh)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.HinhAnh)
+            </dd>
+
+        </dl>
+    </div>
+    <div class="col-8" style="float:left;">
+        <h4>Phân quyền</h4>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Mã chức năng</th>
+                    <th>Tên chức năng</th>
+                    <th>Phân quyền</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                @foreach (var item in dsChucNang)
+                {
+                    var phanQuyen = new DuLich_TTTN.Models.DuLichTTTNEntities().PhanQuyens.Count(m => (m.TenDangNhap == Model.TenDangNhap) & (m.MaChucNang == item.MaChucNang));
+                    <tr>
+                        <td>@item.MaChucNang</td>
+                        <td>@item.TenChucNang</td>
+                        <td>
+                            <input type="checkbox" @Html.Raw(phanQuyen > 0 ? "checked" : "") onchange="LuuPhanQuyen('@Model.TenDangNhap', '@item.MaChucNang')" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section script{
+    
+    <script>
+        function LuuPhanQuyen(tenDangNhap, maChucNang) {
+            var jsonData = {
+                tenDangNhap:tenDangNhap,
+                maChucNang:maChucNang
+            }
+
+            $.ajax({
+                url: '/Admin/Accout/PhanQuyen',
+                type: 'post',
+                data: jsonData,
+                dataType: 'JSON',
+                success: function (data) {
+                    alert(data.status);
+                }
+            });
+        }
+    </script>
+    
+    }

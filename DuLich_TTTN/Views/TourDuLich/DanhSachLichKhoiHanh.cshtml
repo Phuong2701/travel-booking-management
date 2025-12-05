@@ -1,0 +1,76 @@
+﻿@model IEnumerable<DuLich_TTTN.Models.TourDuLich>
+
+@{
+    ViewBag.Title = "DanhSachLichKhoiHanh";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int? idLoaiTour = (int?)ViewBag.idLoaiTour;
+    int i = 0;
+
+
+}
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+@if (idLoaiTour == null)
+{
+
+}
+else
+{
+    var loaiTour = new DuLich_TTTN.Models.mapLoaiTour().ChiTiet(idLoaiTour ?? 0);
+    if (loaiTour != null)
+    {
+        <span>@loaiTour.Ten</span>
+    }
+}
+<div class="container">
+    <table class="table table-hover">
+        <tr>
+            <th>Mã Tour</th>
+            <th>
+                Nơi đến
+            </th>
+            <th>
+                Số ngày
+            </th>
+            <th>
+                Ngày khởi hành
+            </th>
+            <th>
+                Giá
+            </th>
+            <th>
+                Số chỗ
+            </th>
+
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            i++;
+            <tr>
+                <td>@i</td>
+                <td>
+                    @item.TieuDe
+                </td>
+                <td>
+                    @item.SoNgayDiTour
+                </td>
+                <td>
+                    @item.LichDinhKy
+                </td>
+                <td>
+                    @item.GiaTour
+                </td>
+                <td>
+                    @item.SoNguoiToiDa
+                </td>
+                <td>
+                    <a href="~/Home/ChiTietTour?tieuDe=@item.TieuDe&idChiTiet=@item.IdChiTietTour">
+                        <span>Đặt Tour</span>
+                    </a>
+                </td>
+            </tr>
+        }
+
+    </table>
+</div>

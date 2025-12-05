@@ -1,0 +1,64 @@
+﻿<!--@{
+    ViewBag.Title = "BookingStatistics";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}-->
+
+<div class="container" style="padding:120px;float:right">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Booking Statistics by Status</h5>
+ Bar Chart 
+<canvas id="bookingChart" style="max-height: 400px;"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Get data from the ViewBag
+    const labels = @Html.Raw(Json.Encode(ViewBag.Labels));
+    const data = @Html.Raw(Json.Encode(ViewBag.Data));
+
+    new Chart(document.querySelector('#bookingChart'), {
+        type: 'bar', // Choose the chart type
+        data: {
+            labels: labels, // Chart labels (status)
+            datasets: [{
+                label: 'Number of Bookings',
+                data: data, // Chart data (booking count)
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.2)',
+                    'rgba(54, 162, 235, 0.2)',
+                    'rgba(75, 192, 192, 0.2)',
+                    'rgba(153, 102, 255, 0.2)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132)',
+                    'rgba(54, 162, 235)',
+                    'rgba(75, 192, 192)',
+                    'rgba(153, 102, 255)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+});
+</script>
+ End Bar Chart 
+</div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+

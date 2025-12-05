@@ -1,0 +1,131 @@
+﻿@model DuLich_TTTN.Models.TourDuLich
+
+@{
+    ViewBag.Title = "ThemMoi";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container" style="padding:120px;float:right">
+    <h2>ThemMoi</h2>
+
+    @using (Html.BeginForm("ThemMoi", "Tour", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            <h4>TourDuLich</h4>
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="form-group">
+                <label class="control-label col-md-2">Tiêu đề</label>
+                <div class="col-md-10">
+                    <input class="form-control" type="text" name="TieuDe" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-2">Số ngày đi tour</label>
+                <div class="col-md-10">
+                    <input class="form-control" type="number" name="SoNgayDiTour" />
+                    @Html.ValidationMessageFor(model => model.SoNgayDiTour, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-2">Lịch định kỳ</label>
+                <div class="col-md-10">
+                    <input class="form-control" type="date" name="LichDinhKy" />
+                    @Html.ValidationMessageFor(model => model.LichDinhKy, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-2">Địa điểm</label>
+                <div class="col-md-10">
+                    <input class="form-control" type="text" name="DiaDiem" />
+                    @Html.ValidationMessageFor(model => model.DiaDiem, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-2">Giá tour</label>
+                <div class="col-md-10">
+                    <input class="form-control" type="number" name="GiaTour" />
+                    @Html.ValidationMessageFor(model => model.GiaTour, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-2">Số người tối đa</label>
+                <div class="col-md-10">
+                    <input class="form-control" type="number" name="SoNguoiToiDa" />
+                    @Html.ValidationMessageFor(model => model.SoNguoiToiDa, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-2">Tỉnh thành</label>
+                <div class="col-md-10">
+                    <select name="IdTinhThanh" class="form-control">
+                        @foreach (var item in new DuLich_TTTN.Models.mapTinhThanh().DanhSachTinh())
+                        {
+                            <option value="@item.IdTinh">@item.Ten</option>
+
+                        }
+                    </select>
+                    @Html.ValidationMessageFor(model => model.IdTinhThanh, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-2">Mức giá</label>
+                <div class="col-md-10">
+                    <select name="IdMucGia" class="form-control">
+                        @foreach (var item in new DuLich_TTTN.Models.mapMucGia().DanhSachMucGia())
+                        {
+                            <option value="@item.ID">@item.Gia</option>
+                        }
+                    </select>
+                    @Html.ValidationMessageFor(model => model.IdMucGia, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-2">Loại tour</label>
+                <div class="col-md-10">
+                    <select name="IdLoaiTour" class="form-control">
+                        @foreach (var item in new DuLich_TTTN.Models.mapLoaiTour().DanhSach())
+                        {
+                            <option value="@item.ID">@item.Ten</option>
+                        }
+                    </select>
+                    @Html.ValidationMessageFor(model => model.IdLoaiTour, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-2">Bài viết</label>
+                <div class="col-md-10">
+                    <textarea name="BaiViet" id="txtBaiViet" class="form-control">@Model.BaiViet</textarea>
+                    @Html.ValidationMessageFor(model => model.BaiViet, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" value="Create" class="btn btn-default" />
+                </div>
+            </div>
+        </div>
+    }
+
+    <div>
+        @Html.ActionLink("Back to List", "DanhSach")
+    </div>
+
+</div>
+
+<script>
+    CKEDITOR.replace("txtBaiViet")
+</script>

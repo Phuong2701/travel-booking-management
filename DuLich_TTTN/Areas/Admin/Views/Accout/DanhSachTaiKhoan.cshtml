@@ -1,0 +1,79 @@
+﻿@model IEnumerable<DuLich_TTTN.Models.TaiKhoan>
+
+@{
+    ViewBag.Title = "DanhSachTaiKhoan";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    int i = 0;
+}
+<div class="container" style="padding:120px;float:right">
+
+    <h2>Danh sách tài khoản</h2>
+
+    <table class="table table-bordered" id="tableTK">
+        <tr>
+            <th>STT</th>
+            <th>
+                Tên đăng nhập
+            </th>
+            <th>
+                Tên hiển thị
+            </th>
+            <th>
+                Mật khẩu
+            </th>
+            <th>
+                Email
+            </th>
+            <th>
+                Số điện thoại
+            </th>
+            <th>
+                Active
+            </th>
+            <th>
+                Hình ảnh
+            </th>
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            i++;
+            <tr>
+                <td>@i</td>
+
+                <td>
+                    <a href="~/Admin/Accout/ChiTietTaiKhoan?tenDangNhap=@item.TenDangNhap">
+                        @Html.DisplayFor(modelItem => item.TenDangNhap)
+                    </a>
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TenHienThi)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MatKhau)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Email)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SoDienThoai)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Active)
+                </td>
+                <td>
+                    <a href="~/Admin/Accout/CapNhatAnh?tenDangNhap=@item.TenDangNhap">
+                        <img src="@item.HinhAnh" style="width:100px;height:100px" />
+                    </a>
+                </td>
+                <td>
+                    <a href="~/Admin/Accout/CapNhatTaiKhoan?tenDangNhap=@item.TenDangNhap">Edit</a>
+                    <a href="#" style="color:red;" onclick="if (confirm('Bạn có chắc chắn xóa không?')) { location.href = '/Admin/Accout/Xoa?tenDangNhap=@item.TenDangNhap' }">Delete</a>
+                </td>
+            </tr>
+        }
+
+    </table>
+</div>
+

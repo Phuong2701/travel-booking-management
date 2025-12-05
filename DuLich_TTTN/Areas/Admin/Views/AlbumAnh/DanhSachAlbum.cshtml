@@ -1,0 +1,57 @@
+﻿@model IEnumerable<DuLich_TTTN.Models.AlbumAnh>
+
+@{
+    ViewBag.Title = "DanhSachAlbum";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+<div class="container" style="padding:120px;float:right">
+    <h2>DANH SÁCH ALBUM ẢNH</h2>
+
+    <p>
+        @Html.ActionLink("Create New", "Create")
+    </p>
+    <table class="table">
+        <tr>
+            <th>
+                Tên album
+            </th>
+            <th>
+                Người đăng
+            </th>
+            <th>
+                Thời gian
+            </th>
+            <th>
+                Mô tả
+            </th>
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <a href="~/Admin/AlbumAnh/ChiTietAlbum?id=@item.ID">
+                        @Html.DisplayFor(modelItem => item.TenAlbum)
+                    </a>
+
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NguoiDang)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ThoiGian)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MoTa)
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.ID }) |
+                    @Html.ActionLink("Details", "Details", new { id = item.ID }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.ID })
+                </td>
+            </tr>
+        }
+
+    </table>
+</div>

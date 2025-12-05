@@ -1,0 +1,39 @@
+﻿@model IEnumerable<DuLich_TTTN.Models.LoaiTour>
+
+@{
+    ViewBag.Title = "DanhSachLoaiTour";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    int i = 0;
+}
+<div class="container" style="padding:120px;float:right">
+    <h2>DANH SÁCH LOẠI TOUR</h2>
+
+    <p>
+        <a href="~/Admin/LoaiTour/ThemMoi">Create</a>
+    </p>
+    <table class="table">
+        <tr>
+            <th>STT</th>
+            <th>
+                Loại Tour
+            </th>
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            i++;
+            <tr>
+                <td>@i</td>
+                <td>
+                    @item.Ten
+                </td>
+                <td>
+                    <a href="~/Admin/LoaiTour/CapNhat?idLoaiTour=@item.ID">Edit</a>
+                    <a href="#" onclick="if (confirm('Bạn có chắn chắn xóa không ?')) { location.href='/Admin/LoaiTour/Xoa?idLoaiTour=@item.ID' }">Delete</a>
+                </td>
+            </tr>
+        }
+
+    </table>
+</div>

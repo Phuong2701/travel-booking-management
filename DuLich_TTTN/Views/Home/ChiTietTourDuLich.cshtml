@@ -1,0 +1,249 @@
+﻿@model DuLich_TTTN.Models.ChiTietTour
+@{
+    int? chiTietTour = (int?)ViewBag.idChiTiet;
+    var tour = new DuLich_TTTN.Models.TourDuLich();
+
+
+}
+
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .w3-bar {
+            margin-bottom: 20px;
+        }
+
+            .w3-bar .w3-button {
+                padding: 14px 16px;
+                font-size: 16px;
+                width:50%;
+            }
+
+        .w3-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-bottom-right-radius: 10px;
+            border-bottom-left-radius: 10px;
+        }
+
+        .tablink {
+            border: none;
+            background-color: #f99033;
+            cursor: pointer;
+            
+        }
+
+            .tablink.w3-red {
+                background-color: #ff5722;
+                color: #fff;
+                
+            }
+
+        .city {
+            display: none;
+        }
+
+        .detail-content {
+            margin-bottom: 20px;
+        }
+
+            .detail-content img {
+                max-width: 100%;
+                height: auto;
+                border-radius: 8px;
+            }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+            .form-group label {
+                font-weight: bold;
+                margin-bottom: 5px;
+                display: block;
+            }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            box-sizing: border-box;
+        }
+
+            .form-control:focus {
+                border-color: #ff5722;
+                outline: none;
+                box-shadow: 0 0 5px rgba(255, 87, 34, 0.2);
+            }
+
+        .btn-success {
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+            .btn-success:hover {
+                background-color: #218838;
+            }
+    </style>
+
+
+    <div class="w3-container">
+        <div class="w3-bar w3-black">
+            <button class="w3-bar-item w3-button tablink w3-red" onclick="openCity(event,'ChiTietTour')">Chi tiết tour</button>
+            <button class="w3-bar-item w3-button tablink" onclick="openCity(event,'DatTour')">Đặt tour</button>
+        </div>
+
+        <div id="ChiTietTour" class="w3-container w3-border city">
+            <div>
+                @{
+                    var chiTiet = new DuLich_TTTN.Models.mapChiTietTour().ChiTiet(chiTietTour);
+                    if (chiTiet != null)
+                    {
+                        <div class="detail-content">
+                            <span>@Model.LichTrinh1</span>
+                            <p>@Model.NoiDung1</p>
+                            <img src="@Model.HinhAnh1" />
+                        </div>
+
+                        <div class="detail-content">
+                            <span>@Model.LichTrinh2</span>
+                            <p>@Model.NoiDung2</p>
+                            <img src="@Model.HinhAnh2" />
+                        </div>
+
+                        <div class="detail-content">
+                            <span>@Model.LichTrinh3</span>
+                            <p>@Model.NoiDung3</p>
+                            <img src="@Model.HinhAnh3" />
+                        </div>
+
+                    }
+                }
+            </div>
+
+            <div class="w100 fl">
+                <div class="row">
+                    <div class="col-xs-12 col-md-6">
+                        <div class="tit-service-attach">Giá dịch vụ bao gồm</div>
+                        <ul class="ul-lst-service-attach">
+                            <li><img alt="du lịch" src="https://vietnamtravel.net.vn/assets/desktop/images/bao-hiem.png"> Bảo hiểm du lịch theo quy định</li>
+                            <li><img alt="du lịch" src="https://vietnamtravel.net.vn/assets/desktop/images/bua-an.png"> Các bữa ăn theo chương trình</li>
+                            <li><img alt="du lịch" src="https://vietnamtravel.net.vn/assets/desktop/images/huong-dan-vien.png"> Hướng dẫn viên suốt chương trình</li>
+                            <li><img alt="du lịch" src="https://vietnamtravel.net.vn/assets/desktop/images/ve-tham-quan.png"> Vé tham quan theo chương trình</li>
+                            <li><img alt="du lịch" src="https://vietnamtravel.net.vn/assets/desktop/images/van-chuyen.png"> Các loại hình vận chuyển theo chương trình</li>
+                        </ul>
+                    </div>
+                    <div class="col-xs-12 col-md-6">
+                        <div class="tit-service-attach">Giá dịch vụ không bao gồm</div>
+                        <ul class="ul-lst-service-attach">
+                            <li><img alt="du lịch" src="https://vietnamtravel.net.vn/assets/desktop/images/ho-chieu.png"> Chứng minh thư, hộ chiếu còn hiệu lực 6 tháng</li>
+                            <li><img alt="du lịch" src="https://vietnamtravel.net.vn/assets/desktop/images/hanh-ly.png"> Phí hành lý quá cước và các chi phí cá nhân</li>
+                            <li><img alt="du lịch" src="https://vietnamtravel.net.vn/assets/desktop/images/ho-chieu.png"> Visa tái nhập cho người nước ngoài(nếu có)</li>
+                            <li><img alt="du lịch" src="https://vietnamtravel.net.vn/assets/desktop/images/money.png"> Tiền Tip cho hướng dẫn viên địa phương</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="DatTour" class="w3-container w3-border city" style="display:none">
+            <div id="menu2" class="tab-pane fade active in">
+                <form method="POST" action="~/Home/TourBooking" accept-charset="UTF-8" class="form-horizontal" role="form">
+                    <div class="form-group">
+                        <label for="fullname">Họ tên</label>
+                        <div>
+                            <input type="text" name="fullname" id="fullname" class="form-control" required="">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Điện thoại</label>
+                        <div>
+                            <input type="number" name="phone" id="phone" class="form-control" required="">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <div>
+                            <input type="email" name="email" id="email" class="form-control" required="">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="adult">Số khách người lớn</label>
+                        <div>
+                            <input type="number" name="adult" id="adult" class="form-control" required="">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="children">Số khách trẻ em</label>
+                        <div>
+                            <input type="number" name="children" id="children" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="start_date_book">Ngày khởi hành</label>
+                        <div>
+                            <input id="start_date_book" type="date" name="startDate" class="form-control hasDatepicker">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Tin nhắn</label>
+                        <div>
+                            <textarea class="form-control" name="message" id="message"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div>
+                            <button type="submit" class="btn-success">Đặt tour</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+    <script>
+       
+        function openCity(evt, cityName) {
+            var i, x, tablinks;
+            x = document.getElementsByClassName("city");
+            for (i = 0; i < x.length; i++) {
+                x[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tablink");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" w3-red", "");
+            }
+            document.getElementById(cityName).style.display = "block";
+            evt.currentTarget.className += " w3-red";
+        }
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+

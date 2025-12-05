@@ -1,0 +1,79 @@
+﻿@model IEnumerable<DuLich_TTTN.Models.TourBooking>
+
+@{
+    ViewBag.Title = "DanhSachDatTour";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+<div class="container" style="padding:120px;float:right">
+    <h2>DANH SÁCH ĐẶT TOUR</h2>
+@*
+    <p>
+        <a href="~/Admin/Booking/ThemMoi">Create</a>
+    </p>*@
+    <table class="table">
+        <tr>
+            <th>
+                Họ tên
+            </th>
+            <th>
+                Số điện thoại
+            </th>
+            <th>
+                Email
+            </th>
+            <th>
+                Số khách người lớn
+            </th>
+            <th>
+                Số khách trẻ em
+            </th>
+            <th>
+                Ngày đặt
+            </th>
+            <th>
+                Mô tả
+            </th>
+            <th>
+                Trạng thái
+            </th>
+
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.fullname)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.phone)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.email)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.adult)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.children)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.startDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.message)
+        </td>
+        <td>
+            <a href="~/Admin/Booking/UpdateBookingStatus?id=@item.ID">@Html.DisplayFor(modelItem => item.status)</a>
+        </td>
+
+        <td>
+            <a href="~/Admin/Booking/CapNhat?id=@item.ID">Edit</a>
+            <a href="#" style="color:red;" onclick="if (confirm('Bạn có chắc chắn xóa không?')) { location.href = '/Admin/Booking/Xoa?id=@item.ID' }">Delete</a>
+        </td>
+    </tr>
+        }
+
+    </table>
+</div>

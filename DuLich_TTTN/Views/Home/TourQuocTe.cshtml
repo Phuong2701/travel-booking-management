@@ -1,0 +1,91 @@
+﻿
+@{
+    var listTour = new DuLich_TTTN.Models.mapTour().DanhSach(null,null,null);
+}
+
+<div class="col-12 type-tour">
+
+    <!-- start tour giá sốc -->
+
+    <div class="col-12" style="margin-top: 30px;">
+        <div class="col-6">
+            <img src="~/Images/icon_mb.png" class="world">
+        </div>
+        <div class="col-6 txt-price">
+            <span>Tour Quốc Tế</span>
+        </div>
+    </div>
+
+    <div class="col-12" style="display: inline-block;margin-top: 15px;margin-bottom: 15px;padding:20px">
+        @foreach (var item in listTour)
+        {
+            if (item.IdLoaiTour == 14)
+            {
+                <div class="col-4" style="padding-left: 15px;padding-right: 15px;">
+                    <div class="container">
+
+                        <div class="col-12" style="position: relative;">
+                            <img src="@item.HinhAnh" class="main-img">
+                            <img src="~/Images/chao-he.png" class="summer">
+                            <img src="~/Images/new-icon.png" class="new-icon">
+                        </div>
+                        <div class="text-content">
+                            <div class="col-12">
+                                <h4>
+                                    <a href="#">
+                                        @item.TieuDe
+                                    </a>
+                                </h4>
+                            </div>
+
+                            <div class="group-calendar">
+                                <div class="col-6">
+                                    <i class="ti-calendar"></i>
+                                    <span>@item.LichDinhKy</span>
+                                </div>
+                                <div class="col-6">
+                                    <i class="ti-alarm-clock"></i>
+                                    <span>@item.SoNgayDiTour</span>
+                                </div>
+                            </div>
+                            <div class="group-localtion">
+                                <div class="col-6">
+                                    <i class="ti-location-pin"></i>
+                                    <span>@item.DiaDiem</span>
+                                </div>
+                                <div class="col-6">
+                                    <i class="ti-user"></i>
+                                    <span>@item.SoNguoiToiDa</span>
+                                </div>
+                            </div>
+
+                            <div class="note-attack">
+                                <div class="col-12">
+                                    <i class="ti-bell"></i>
+                                    <span>
+                                        @item.BaiViet
+                                    </span>
+                                </div>
+
+                            </div>
+                            <div class="group-book">
+                                <div class="col-6">
+                                    <span>@string.Format("{0:#,0.###}", item.GiaTour)</span>
+                                </div>
+                                <div class="col-6">
+                                    <a href="~/Home/ChiTietTour?tieuDe=@item.TieuDe&idChiTiet=@item.IdChiTietTour">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            }
+        }
+    </div>
+
+
+
+
+</div>
+

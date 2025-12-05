@@ -1,0 +1,84 @@
+﻿@model IEnumerable<DuLich_TTTN.Models.HotTour>
+
+@{
+    ViewBag.Title = "DanhSachHotTour";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+<div class="container" style="padding:120px;float:right">
+    <h2>DANH SÁCH HOT TOUR</h2>
+
+    <p>
+        @Html.ActionLink("Create New", "Create")
+    </p>
+    <table class="table table-bordered">
+        <tr>
+            <th>
+                Tiêu đề
+            </th>
+            <th>
+                Hình ảnh
+            </th>
+            <th>
+                Số ngày đi tour
+            </th>
+            <th>
+                Lịch định kỳ
+            </th>
+            <th>
+               Địa điểm
+            </th>
+            <th>
+                Giá tour
+            </th>
+            <th>
+               Bài viết
+            </th>
+            <th>
+               Số người tối đa
+            </th>
+            <th>
+                Kiểu tour
+            </th>
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TieuDe)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.HinhAnh)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SoNgayDiTour)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.LichDinhKy)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DiaDiem)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.GiaTour)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.BaiViet)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SoNguoiToiDa)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.LoaiHotTour.KieuTourDuLich)
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.ID }) |
+                    @Html.ActionLink("Details", "Details", new { id = item.ID }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.ID })
+                </td>
+            </tr>
+        }
+
+    </table>
+</div>

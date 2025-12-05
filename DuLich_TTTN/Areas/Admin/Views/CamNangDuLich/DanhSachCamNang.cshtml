@@ -1,0 +1,72 @@
+﻿@model IEnumerable<DuLich_TTTN.Models.CamNangDuLich>
+
+@{
+    ViewBag.Title = "DanhSachCamNang";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    int i = 0;
+}
+<div class="container" style="padding:120px;float:right">
+    <h2>DANH SÁCH CẨM NANG DU LỊCH</h2>
+
+    <p>
+        <a href="~/Admin/CamNangDuLich/ThemMoi">Create</a>
+    </p>
+    <table class="table table-bordered">
+        <tr>
+            <th>STT</th>
+            <th>
+                Tiêu đề
+            </th>
+            <th>
+                Tóm tắt
+            </th>
+            <th>
+                Hình ảnh
+            </th>
+            <th>
+                Nội dung
+            </th>
+            <th>
+                Ngày viết
+            </th>
+            <th>
+                Hiện trang chủ
+            </th>
+            
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            i++;
+    <tr>
+        <td>@i</td>
+        <td>
+
+            @Html.DisplayFor(modelItem => item.TieuDe)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.TomTat)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.HinhAnh)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.NoiDung)
+        </td>
+        <td>
+            @(item.NgayViet.HasValue ? item.NgayViet.Value.ToString("dd/MM/yyyy") : "")
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.HienTrangChu)
+        </td>
+     
+        <td>
+            <a href="~/Admin/CamNangDuLich/CapNhat?id=@item.ID">Edit</a>
+            <a href="#" style="color:red;" onclick="if (confirm('Bạn có chắc chắn xóa không?')) { location.href='/Admin/CamNangDuLich/Xoa?id=@item.ID'}">Delete</a>
+        </td>
+    </tr>
+        }
+
+    </table>
+</div>

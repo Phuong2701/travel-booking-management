@@ -1,0 +1,39 @@
+﻿@model DuLich_TTTN.Models.TaiKhoan
+
+@{
+    ViewBag.Title = "CapNhatAnh";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+<div class="container" style="padding:120px;float:right">
+    <h2>Cập nhật hình ảnh</h2>
+    @using (Html.BeginForm("CapNhatAnh", "Accout", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            <h4>TaiKhoan</h4>
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <input type="hidden" name="tenDangNhap" value="@Model.TenDangNhap" />
+
+            <div class="form-group">
+                <div class="col-md-10">
+                    <input class="form-control" name="HinhAnh" type="file" />
+                    @Html.ValidationMessageFor(model => model.HinhAnh, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="text-danger">@ViewBag.error</div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" value="Save" class="btn btn-default" />
+                </div>
+            </div>
+        </div>
+    }
+
+    <div>
+        @Html.ActionLink("Back to List", "Index")
+    </div>
+</div>

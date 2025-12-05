@@ -1,0 +1,39 @@
+﻿@model IEnumerable<DuLich_TTTN.Models.MucGia>
+
+@{
+    ViewBag.Title = "DanhSachMucGia";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    int i = 0;
+}
+<div class="container" style="padding:120px;float:right">
+    <h2>DANH SÁCH MỨC GIÁ</h2>
+
+    <p>
+        <a href="~/Admin/MucGia/ThemMoi">Create</a>
+    </p>
+    <table class="table">
+        <tr>
+            <th>STT</th>
+            <th>
+                Mức giá
+            </th>
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            i++;
+            <tr>
+                <td>@i</td>
+                <td>
+                    <span>@item.Gia</span> Triệu
+                </td>
+                <td>
+                    <a href="~/Admin/MucGia/CapNhat?idMucGia=@item.ID">Edit</a>|
+                    <a href="#" onclick="if (confirm('Bạn có chắc chắn xóa không ?')) { location.href='/Admin/MucGia/Xoa?idMucGia=@item.ID' }">Delete</a>
+                </td>
+            </tr>
+        }
+
+    </table>
+</div>

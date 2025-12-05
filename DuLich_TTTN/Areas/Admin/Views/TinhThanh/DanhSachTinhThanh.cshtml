@@ -1,0 +1,39 @@
+﻿@model IEnumerable<DuLich_TTTN.Models.TinhThanh>
+
+@{
+    ViewBag.Title = "DanhSachTinhThanh";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    int i = 0;
+}
+<div class="container" style="padding:120px;float:right">
+    <h2>DANH SÁCH TỈNH THÀNH</h2>
+
+    <p>
+        <a href="~/Admin/TinhThanh/ThemMoi">Create</a>
+    </p>
+    <table class="table">
+        <tr>
+            <th>STT</th>
+            <th>
+                Tỉnh thành
+            </th>
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            i++;
+            <tr>
+                <td>@i</td>
+                <td>
+                    @item.Ten
+                </td>
+                <td>
+                    <a href="~/Admin/TinhThanh/CapNhat?idTinhThanh=@item.IdTinh">Edit</a>|
+                    <a href="#" onclick="if (confirm('Bạn có chắc chắn xóa không ?')) { location.href='/Admin/TinhThanh/Xoa?idTinhThanh=@item.IdTinh' }">Delete</a>
+                </td>
+            </tr>
+        }
+
+    </table>
+</div>

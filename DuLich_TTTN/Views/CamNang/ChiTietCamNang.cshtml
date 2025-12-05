@@ -1,0 +1,172 @@
+﻿@model DuLich_TTTN.Models.CamNangDuLich
+
+@{
+    ViewBag.Title = "ChiTietCamNang";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string tieuDe = (string)ViewBag.tieuDe;
+    int? idChiTiet = (int?)ViewBag.idChiTiet;
+    var tourDuLich = new DuLich_TTTN.Models.mapTour().DanhSachTourGiaSoc();
+
+}
+
+<style>
+    .col-9 {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+    margin-bottom: 30px;
+}
+
+    .detail h1 {
+        font-size: 2em;
+        color: #007bff;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px; /* Space between icon and title */
+    }
+
+.detail h1 i {
+    font-size: 1.5em;
+    color: #007bff; /* Color for icon */
+}
+
+.detail-content {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+}
+
+.detail-content:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+}
+
+.detail-content span {
+    display: block;
+    font-size: 1.2em;
+    font-weight: 600;
+    color: red;
+    margin-bottom: 10px;
+}
+
+.detail-content p {
+    font-size: 1em;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.detail-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 10px;
+    max-height: 300px; /* Optional: Limit image height */
+    object-fit: cover; /* Maintain aspect ratio */
+}
+</style>
+
+
+<div class="col-12 handbook">
+    <div class="col-9">
+        <div class="detail">
+                <h1><i class="ti-world"></i>@Model.TieuDe</h1>
+            @{
+                var chiTiet = new DuLich_TTTN.Models.mapChiTietCamNang().ChiTiet(idChiTiet);
+                if (chiTiet != null)
+                {
+                    <div class="detail-content">
+                        <span>@chiTiet.TieuDe1</span>
+                        <p>@chiTiet.NoiDung1</p>
+                        <img src="@chiTiet.HinhAnh1" />
+                    </div>
+
+                    <div class="detail-content">
+                        <span>@chiTiet.TieuDe2</span>
+                        <p>@chiTiet.NoiDung2</p>
+                        <img src="@chiTiet.HinhAnh2" />
+                    </div>
+
+                    <div class="detail-content">
+                        <span>@chiTiet.TieuDe3</span>
+                        <p>@chiTiet.NoiDung3</p>
+                        <img src="@chiTiet.HinhAnh3" />
+                    </div>
+                }
+
+            }
+        </div>
+    </div>
+
+    <div class="col-3">
+        <h3 style="text-transform: uppercase; font-size: 17px; font-weight: bold;
+      border-bottom: 1px solid #ef0b0b; padding-bottom: 10px; color: #07548e;">
+            TOUR DU LỊCH NỔI BẬT
+        </h3>
+
+        @foreach (var item in tourDuLich)
+        {
+            <div class="container">
+                <div class="col-12" style="position: relative;">
+                    <img src="@item.HinhAnh" class="main-img">
+                    <img src="~/Images/chao-he.png" class="summer">
+                    <img src="~/Images/new-icon.png" class="new-icon">
+                </div>
+                <div class="text-content">
+                    <div class="col-12">
+                        <h4>
+                            <a href="#">
+                                @item.TieuDe
+                            </a>
+                        </h4>
+                    </div>
+
+                    <div class="group-calendar">
+                        <div class="col-6">
+                            <i class="ti-calendar"></i>
+                            <span>@item.LichDinhKy</span>
+                        </div>
+                        <div class="col-6">
+                            <i class="ti-alarm-clock"></i>
+                            <span>@item.SoNgayDiTour</span>
+                        </div>
+                    </div>
+                    <div class="group-localtion">
+                        <div class="col-6">
+                            <i class="ti-location-pin"></i>
+                            <span>@item.DiaDiem</span>
+                        </div>
+                        <div class="col-6">
+                            <i class="ti-user"></i>
+                            <span>@item.SoNguoiToiDa</span>
+                        </div>
+                    </div>
+
+                    <div class="note-attack">
+                        <div class="col-12">
+                            <i class="ti-bell"></i>
+                            <span>
+                                @item.BaiViet
+                            </span>
+                        </div>
+
+                    </div>
+                    <div class="group-book">
+                        <div class="col-6">
+                            <span>@string.Format("{0:#,0.###}", item.GiaTour)</span>
+                        </div>
+                        <div class="col-6">
+                            <a href="~/Home/ChiTietTour?tieuDe=@item.TieuDe&idChiTiet=@item.IdChiTietTour">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</div>

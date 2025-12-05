@@ -1,0 +1,18 @@
+﻿
+@{
+    ViewBag.Title = "BookingSuccess";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section script{
+    <script>
+        $.toast({
+            heading: 'Đăng kí tour thành công!',
+            text: 'Cảm ơn bạn đã đặt tour. Chúng tôi sẽ liên hệ với bạn sớm nhất.',
+            showHideTransition: 'slide',
+            icon: 'success',
+            position: 'top-left'
+        })
+    </script>
+}
+

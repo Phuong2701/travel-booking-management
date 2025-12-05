@@ -1,0 +1,742 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.title</title>
+    <link href="~/Content/Plugin/Jquery-confirm/jquery-confirm.css" rel="stylesheet" />
+    <link href="~/Content/Plugin/Toast/jquery.toast.css" rel="stylesheet" />
+    <link href="~/Content/Css/Style.css" rel="stylesheet" />
+    <link href="~/Icons/font-icon/themify-icons/themify-icons.css" rel="stylesheet" />
+    <script src="~/Content/Js/Events.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="~/Content/Plugin/Jquery-confirm/jquery-confirm.js"></script>
+    <script src="~/Content/Plugin/Toast/jquery.toast.js"></script>
+
+</head>
+
+<body>
+
+    <!-- start header -->
+
+    <div class="col-12">
+        <div class="col-2">
+            <img src="~/Images/logo-viet-nam-travel.png" class="logo-header" style="width: 100%; height: 95px; float: left;">
+        </div>
+        <div class="col-8">
+            <img src="~/Images/banner-top.jpg" class="logo-banner">
+        </div>
+        <div class="col-2">
+            <div class="col-12">
+                <div class="col-6">
+                    <a href="#" class="language"><img src="~/Images/vn.png"><span>Việt Nam</span></a>
+                </div>
+                <div class="col-6">
+                    <a href="#" class="language"><img src="~/Images/en.png"><span>English</span></a>
+                </div>
+            </div>
+            <div class="col-12" style="text-align: center;margin-top: 10px;">
+                <a href="#" class="hotline">Hotline hỗ trợ 24/7</a> <br>
+                <a href="#" class="hotline">012 345 6789 / 098 765 4321</a>
+            </div>
+        </div>
+    </div>
+    <!-- end header -->
+    <!-- start Nav-bar -->
+    <div class="col-12 nav-bar">
+
+        <ul>
+            <li><a href="~/Home/Index"><i class="ti-home"></i></a></li>
+            <li>
+                <a href="~/TourDuLich/DanhSachTrongNuoc??idTinh">
+                    LỊCH TRONG NƯỚC
+                </a>
+                <ul class="menu-drop">
+                    @foreach (var item in new DuLich_TTTN.Models.mapTinhThanh().DanhSachTinh())
+                    {
+                        if (item.idKieuTour == 1)
+                        {
+                            <li>
+                                <a href="~/TourDuLich/DanhSachTrongNuocTheoTinh?idTinh=@item.IdTinh"><i class="ti-location-pin" style="color:red;font-weight:bold;"></i>@item.Ten</a>
+                            </li>
+                        }
+                    }
+                </ul>
+
+            </li>
+
+
+
+            <li>
+                <a href="~/TourDuLich/DanhSachNuocNgoai??idTinh">
+                    LỊCH NƯỚC NGOÀI
+                </a>
+                <ul class="menu-drop">
+                    @foreach (var item in new DuLich_TTTN.Models.mapTinhThanh().DanhSachTinh())
+                    {
+                        if (item.idKieuTour == 2)
+                        {
+                            <li>
+                                <a href="~/TourDuLich/DanhSachNuocNgoaiTheoTinh?idTinh=@item.IdTinh"><i class="ti-location-pin" style="color:red;font-weight:bold;"></i>@item.Ten</a>
+                            </li>
+                        }
+                    }
+                </ul>
+
+            </li>
+
+            <li>
+                <a href="~/TourDuLich/DanhSachKieuTour??idLoaiHotTour">
+                    KIỂU TOUR DU LỊCH
+                </a>
+                <ul class="menu-drop">
+                    @foreach (var item in new DuLich_TTTN.Models.mapLoaiHotTour().DanhSach())
+                    {
+                        <li>
+                            <a href="~/TourDuLich/DanhSachKieuTourTheoLoai?idLoaiHotTour=@item.ID"><i class="ti-location-pin" style="color:red;font-weight:bold;"></i>@item.KieuTourDuLich</a>
+                        </li>
+                    }
+                </ul>
+
+            </li>
+
+            <li>
+                <a href="#">
+                    LỊCH KHỞI HÀNH
+                </a>
+                <ul class="menu-drop">
+                    @foreach (var item in new DuLich_TTTN.Models.mapLoaiTour().DanhSach())
+                    {
+                        <li>
+                            <a href="~/TourDuLich/DanhSachLichKhoiHanh?idLoaiTour=@item.ID"><i class="ti-location-pin" style="color:red;font-weight:bold;"></i>@item.Ten</a>
+                        </li>
+                    }
+                </ul>
+            </li>
+            <li>
+                <a href="~/TourDuLich/DanhSach??idLoaiTour">
+                    DU LỊCH HÈ 2024
+                </a>
+                <ul class="menu-drop">
+                    @foreach (var item in new DuLich_TTTN.Models.mapLoaiTour().DanhSach())
+                    {
+                        <li>
+                            <a href="~/TourDuLich/DanhSach?idLoaiTour=@item.ID"><i class="ti-location-pin" style="color:red;font-weight:bold;"></i>@item.Ten</a>
+                        </li>
+                    }
+                </ul>
+
+            </li>
+            <li><a href="~/CamNang/DanhSach">CẨM NANG DU LỊCH</a></li>
+            <li>
+                <a href="~/DichVu/ThongTinDichVu">
+                    DỊCH VỤ
+                </a>
+                <ul class="menu-drop">
+                    <li>
+                        <a href="#"><i class="ti-location-pin" style="color:red;font-weight:bold;"></i>Thuê xe</a>
+                    </li>
+                    <li>
+                        <a href="#"><i class="ti-location-pin" style="color:red;font-weight:bold;"></i>dịch vụ khách sạn</a>
+                    </li>
+                </ul>
+
+            </li>
+            <li><a href="~/GioiThieu/ThongTinGioiThieu">GIỚI THIỆU</a></li>
+        </ul>
+    </div>
+    <!-- end Nav-bar -->
+    <!-- start Slide-->
+    <div class="col-12 slide">
+        <img id="slide-img" src="~/Images/du_lich_he_2022-min.PNG">
+        <div class="dieuhuong">
+            <i class="ti-arrow-circle-left" id="prev"></i>
+            <i class="ti-arrow-circle-right" id="next"></i>
+        </div>
+    </div>
+    <!-- end Slide-->
+    <!-- start filter-->
+    <div class="col-12 filter">
+        <div class="col-12 container">
+            <form action="~/Home/Search" method="get">
+                <div class="col-2 choose">
+                    <select name="idLoaiTour" required>
+                        <option>Tất cả loại tour</option>
+                        @foreach (var item in new DuLich_TTTN.Models.mapLoaiTour().DanhSach())
+                        {
+                            <option value="@item.ID" @Html.Raw(item.ID == ViewBag.idLoaiTour ? "selected" : "")>@item.Ten</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-2 choose">
+                    <select name="idTinh" required>
+                        <option>Tất cả địa điểm</option>
+                        @foreach (var item in new DuLich_TTTN.Models.mapTinhThanh().DanhSachTinh())
+                        {
+                            <option value="@item.IdTinh" @Html.Raw(item.IdTinh == ViewBag.idTinh ? "selected" : "")>@item.Ten</option>
+                        }
+
+                    </select>
+                </div>
+                <div class="col-2 choose">
+                    <input type="date" name="" placeholder="Ngày khởi hành">
+                </div>
+                <div class="col-2 choose">
+                    <select name="">
+                        <option value="">Giảm giá</option>
+                        <option value="">Có</option>
+                        <option value="">Không</option>
+                    </select>
+                </div>
+                <div class="col-2 choose">
+                    <select name="idMucGia" required>
+                        <option>Tất cả mức giá</option>
+                        @foreach (var item in new DuLich_TTTN.Models.mapMucGia().DanhSachMucGia())
+                        {
+                            <option value="@item.ID" @Html.Raw(item.ID == ViewBag.idMucGia ? "selected" : "")>@item.Gia triệu</option>
+                        }
+
+                    </select>
+                </div>
+                <div class="col-2 choose">
+                    <input type="submit" value="Xem giá">
+                </div>
+            </form>
+        </div>
+
+    </div>
+    <!-- end filter-->
+
+    <div>
+        @RenderBody()
+    </div>
+
+
+
+    <!-- start Tour-block-->
+    <div class="col-12">
+
+        <div class="col-12">
+            <div class="col-4">
+                <img src="~/Images/icon_mb.png" class="world">
+            </div>
+            <div class="col-8 txt-price">
+                <span>QUÝ KHÁCH CHỌN ĐỊA ĐIỂM DU LỊCH NÀO</span>
+            </div>
+        </div>
+
+
+
+        <div class="col-12">
+            <div class="col-3 thai-lan">
+                <img src="~/Images/thai-lan.jpg" />
+                <i class="ti-location-pin">Du lịch Thái Lan</i>
+            </div>
+
+            <div class="col-3 chau-au">
+                <img src="~/Images/chau-au.jpg" />
+                <i class="ti-location-pin">Du lịch Châu Âu</i>
+            </div>
+
+            <div class="col-6 han-quoc">
+                <img src="~/Images/han-quoc.jpg" />
+                <i class="ti-location-pin">Du lịch Hàn Quốc</i>
+            </div>
+        </div>
+
+
+
+        <div class="col-12">
+            <div class="col-6 sing">
+                <img src="~/Images/du-lich-sing 620x283.jpg" />
+                <i class="ti-location-pin">Du lịch Singapore Malaysia</i>
+            </div>
+
+            <div class="col-3 indo">
+                <img src="~/Images/Bali- Indo.jpg" />
+                <i class="ti-location-pin">Du lịch Bali Indonesia</i>
+            </div>
+
+            <div class="col-3 da-nang">
+                <img src="~/Images/da-nang.jpg" />
+                <i class="ti-location-pin">Du lịch Đà Nẵng Hội An Huế</i>
+            </div>
+
+        </div>
+
+
+    </div>
+    <!-- end Tour-block-->
+    <!-- start HandBook-->
+    <div class="col-12 handbook">
+        <div class="col-4">
+            <div class="detail">
+                <h3>CẨM NANG DU LỊCH</h3>
+                <div class="col-12 item-pos">
+                    <div class="col-4">
+                        <img src="~/Images/thumb_9394578.jpg" style="width: 100%;height: 120px;" />
+                    </div>
+                    <div class="col-8">
+                        <div>
+                            <h4>10 điểm đến được người Việt yêu thích nhất trong năm 2018</h4>
+                            <a href="#">
+                                Theo số liệu thống kê
+                                số khách du lịch của tổng cục du lịch,10 điểm đến được người Việt yêu thích nhất
+                                trong năm...
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 item-pos1">
+                    <div class="col-4">
+                        <img src="~/Images/du-lich-da-nang.jpg" style=" width: 100%;height: 120px;" />
+                    </div>
+                    <div class="col-8">
+                        <div>
+                            <h4>Cẩm nang đi du lịch Đà Nẵng tất tần tật từ A -> Z vô cùng rẻ</h4>
+                            <a href="#">
+                                Đà Nẵng-Thành phố của những tâm hồn đẹp và thơ mộng với những danh lam thắng
+                                cảnh nổi tiếng. Không...
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-4">
+            <div class="detail">
+                <h3>TẠI SAO CHỌN VIETNAMTRAVEL</h3>
+                <div class="col-12 item-pos">
+                    <div class="col-4">
+                        <img src="~/Images/Untitled-1.jpg" />
+                    </div>
+                    <div class="col-8">
+                        <div>
+                            <h4>Tốp 10 công ty du lịch hàng đầu hàng đầu</h4>
+                            <a href="#">
+                                Vietnam Travel được
+                                vinh danh tại giải thưởng du lịch danhh giá World Travel Awards với danh hiệu
+                                Nhà...
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 item-pos">
+                    <div class="col-4">
+                        <img src="~/Images/18_kinhnghiem_vn.jpg" />
+                    </div>
+                    <div class="col-8">
+                        <div>
+                            <h4>Hơn 18 năm kinh nghiệm</h4>
+
+                            <a href="#">
+                                Với 18 năm kinh nghiệm trong lĩnh vực lữ hành, ... mong muốn mang đến cho khách
+                                hàng những chuyến...
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 item-pos1">
+                    <div class="col-4">
+                        <img src="~/Images/uytin_24_7.jpg" style="width:100%; height: 120px;" />
+                    </div>
+                    <div class="col-8">
+                        <div>
+                            <h4>Dịch vụ 24/7</h4>
+                            <a href="#">Đội ngũ cán bộ nhân viên nhiệt tình và sáng tạo. Phục vụ khách hàng tận...</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-4">
+            <div class="detail">
+                <h3>HÌNH ẢNH CHUYẾN ĐI</h3>
+                <div class="col-12">
+                    <iframe style="width:100%;width:480px; height:330px;margin-top: 10px;"
+                            src="https://www.youtube.com/embed/yWM-oOLOYNs" title="Du Lịch và khám phá  Singapore *NEW*"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen></iframe>
+                </div>
+                <div class="col-12 small-img">
+                    <div class="col-4">
+                        <img src="~/Images/thai-lan.jpg" />
+                    </div>
+                    <div class="col-4">
+                        <img src="~/Images/singapo-malaysia.jpg" />
+                    </div>
+                    <div class="col-4">
+                        <img src="~/Images/da-nang.jpg" />
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+    <!-- end HandBook-->
+    <!-- start footer-->
+    <div class="col-12 footer">
+        <div class="col-12">
+            <div class="col-3 " style="padding-right: 30px;">
+
+                <h3>LIÊN HỆ VỚI VIETNAMTRAVEL</h3>
+
+                <div>
+                    <i class="ti-location-pin">
+                        <span>BT8 - M2, Khu đô thị Dương Nội, Q.Hà Đông, Thủ đô Hà Nội</span>
+                    </i>
+                </div>
+                <div>
+                    <i class="ti-mobile"><span>(0913) 073 - 026; (0243) 998 9676</span></i>
+                </div>
+                <div>
+                    <i class="ti-bookmark-alt"><span>Fax: (024) 3312 0411</span></i>
+                </div>
+                <div>
+                    <i class="ti-email"><span>vietnamtravel1234@gmail.com</span></i>
+                </div>
+
+            </div>
+
+            <div class="col-6" style="padding-right: 30px;">
+
+                <h3>VĂN PHÒNG</h3>
+
+                <div class=" col-6">
+                    <div>
+                        <i class="ti-location-pin">
+                            <span>
+                                83
+                                Nguyễn Thị Minh Khai, Quận
+                                Hải Châu, Thành phố Đà Nẵng
+                            </span>
+                        </i>
+                    </div>
+                    <div>
+                        <i class="ti-mobile">
+                            <span>
+                                (0904) 577-
+                                548 ; (0904) 577-
+                                548
+                            </span>
+                        </i>
+                    </div>
+                    <div>
+                        <i class="ti-bookmark-alt">
+                            <span>
+                                Fax:
+                                (025) 1138
+                                86559
+                            </span>
+                        </i>
+                    </div>
+                    <div>
+                        <i class="ti-email"><span>ceodangnang.vietnamtravel@gmail.com</span></i>
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <div>
+                        <i class="ti-location-pin">
+                            <span>
+                                18E
+                                Đường Cộng Hòa (Republic
+                                Plaza), Phường 4, Quận Tân Bình, Hồ Chí Minh
+                            </span>
+                        </i>
+                    </div>
+                    <div>
+                        <i class="ti-mobile">
+                            <span>
+                                (098) 444 -
+                                1944 ; (028) 3880
+                                8086
+                            </span>
+                        </i>
+                    </div>
+                    <div>
+                        <i class="ti-bookmark-alt">
+                            <span>
+                                Fax:
+                                (028) 2220
+                                22011
+                            </span>
+                        </i>
+                    </div>
+                    <div>
+                        <i class="ti-email"><span>ceosaigon.vietnamtravel@gmail.com</span></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-3 contact-footer">
+                <h3>
+                    KẾT NỐI VỚI CHÚNG TÔI
+                </h3>
+                <img src="~/Images/tochuc.jpg" class="organize" />
+                <div class="social-footer">
+                    <div class="fb-footer">
+                        <a role="button" title="" href="#" target="_blank">
+                            <i class="ti-facebook"></i>
+                            <span>Theo dõi Trang </span>
+                        </a>
+                    </div>
+                    <button type="submit">
+                        <i class="ti-sharethis-alt"></i>
+                        <span>Chia sẻ</span>
+                    </button>
+                </div>
+
+                <div class="media-footer">
+                    <i class="ti-facebook"></i>
+                    <i class="ti-twitter"></i>
+                    <i class="ti-youtube"></i>
+                    <i class="ti-linkedin"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-12">
+            <div class="col-9" style="padding-right: 30px;">
+                <h3>ĐỊA ĐẾN YÊU THÍCH</h3>
+                <div class="col-4">
+                    <div><i class="ti-location-pin"><span>Du thuyền Hạ Long</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Sapa 2022</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Hà Nội Hạ Long Sapa</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Quy Nhơn Phú Yên</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Đà Nẵng Hội An Huế</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Cửa Lò Làng sen</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch cuối tuần 2022</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Ban Mê Thuột</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Biển 2022</span></i></div>
+                </div>
+
+                <div class="col-4">
+                    <div><i class="ti-location-pin"><span>Du lịch Phú Quốc 2022</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du Lịch Vũng Tàu Côn Đảo</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Sài Gòn và Miền Tây</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Đông Tây Bắc 2022</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Phan Thiết 2022</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Xuyên Việt 2022</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Nha Trang Đà Lạt</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch tuần trăng mật</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Tết Nhâm dần 2022</span></i></div>
+                </div>
+
+                <div class="col-4">
+                    <div><i class="ti-location-pin"><span>Du lịch Thái Lan</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Hàn Quốc</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Hồng Kông</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Campuchia</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Trung Quốc</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Singapore Malaysia</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Hàn Quốc</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Đài Loan</span></i></div>
+                    <div><i class="ti-location-pin"><span>Du lịch Châu Âu</span></i></div>
+                </div>
+
+            </div>
+
+            <div class="col-3 payment">
+                <h3>
+                    PHƯƠNG THỨC THANH TOÁN
+                </h3>
+                <div><span>1/ thanh toán trực tiếp tại văn phòng công ty hoặc các chi nhánh</span></div>
+                <div><span>2/ thanh toán tận nơi: HDV sẽ thu tiền tận nơi gần khu vực trung tâm</span></div>
+                <div><span>3/ thanh toán chuyển khoản</span></div>
+                <div><span>4/ thanh toán qua cổng thanh toán trực tiếp</span> </div>
+            </div>
+        </div>
+
+        <div class="col-12 prize">
+            <div class="col-6" style="padding-right: 30px;">
+                <h3>CÁC GIẢI THƯỞNG ĐÃ ĐẠT ĐƯỢC</h3>
+                <img src="~/Images/huychuong.png" />
+            </div>
+
+            <div class="col-6" style="padding-bottom:17px;">
+                <div class="form-text">
+                    <div>
+                        <h3>HÃY ĐĂNG KÝ ĐỂ NHẬN TIN KHUYẾN MÃI</h3>
+                    </div>
+                    <form class="form-inline" action="#" method="get">
+                        <div class="form-group">
+                            <input type="text" class="form-control input_dk_ht" name="name" placeholder="Họ Tên">
+                        </div>
+                        <div class="form-group" style="float: left;padding-right: 10px;">
+                            <input type="email" class="form-control input_dk_mail" name="email" placeholder="Email">
+                        </div>
+                        <div class="form-button">
+                            <button type="submit" class="btn btn-default sb-dk-ft">Submit</button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+    <!-- end footer-->
+    <!-- start call-now -->
+    <a href="#" class="call-now">
+        <img src="~/Images/icon-call.png">
+    </a>
+    <!-- end call-now -->
+    <!-- start fix-hotline -->
+    <div>
+        <div class="col-12" style="background: #3e9ffd; position: fixed; bottom: 0px;">
+            <div class="col-4">
+                <img src="~/Images/hotline-footer.png" />
+            </div>
+
+            <div class="col-5">
+                <div style="text-align:center;margin-top:13px;">
+                    <h4 style="color:yellow;font-weight:bold;font-size:17px;display:inline;">Hotline trong nước :</h4>
+                    <span style="color: white; font-weight: bold; font-size: 17px; ">(098) 444 - 1944 | </span>
+                    <h4 style="color: yellow; font-weight: bold; font-size: 17px; display: inline; ">
+                        Hotline nước ngoài
+                        :
+                    </h4>
+                    <span style="color: white; font-weight: bold; font-size: 17px; ">(0913) 073 - 026</span>
+                </div>
+
+            </div>
+
+            <div class="col-3">
+
+            </div>
+
+        </div>
+    </div>
+    <!-- end fix-hotline -->
+    <!-- start hotline -->
+    <div class="hotline-phone-ring">
+        <div class="hotline-phone-ring-circle"></div>
+        <div class="hotline-phone-ring-circle-fill"></div>
+        <div class="hotline-phone-ring-img-circle">
+            <a href="#" class="pps-btn-img">
+                <i style="color:#fff;font-size:20px;" class="ti-mobile"></i>
+            </a>
+        </div>
+    </div>
+    <!-- start hotline -->
+    <!-- start fix-media -->
+    <div class="fix-media">
+        <ul>
+            <li onclick="ChuyenTrangZL()">
+                <img src="~/Images/ic_zalo1.png">
+            </li>
+            <li onclick="ChuyenTrangFB()">
+                <img src="~/Images/ic_mess1.png">
+            </li>
+
+        </ul>
+    </div>
+    <!-- end fix-media -->
+    <!-- start back-top -->
+    <div class="col-12 back-top">
+        <button onclick="topFunction()" id="myBtn" title="Go to top">
+            <i class="ti-angle-up"></i>
+        </button>
+    </div>
+    <!-- end back-top -->
+
+    <script>
+        function ChuyenTrangFB() {
+            $.confirm({
+                title: 'Bạn có muốn nhận tư vấn không?',
+                content: 'Nhấn ok để truy cập nhanh!',
+                buttons: {
+                    confirm: function () {
+                        location.href = 'https://facebook.com';
+                    },
+                    cancel: function () {
+                        $.alert('Canceled!');
+                    }
+                
+            }
+                });
+
+        }
+
+        function ChuyenTrangZL() {
+            $.confirm({
+                title: 'Bạn có muốn nhận tư vấn không?',
+                content: 'Nhấn ok để truy cập nhanh!',
+                buttons: {
+                    confirm: function () {
+                        location.href = 'https://zalo.me';
+                    },
+                    cancel: function () {
+                        $.alert('Canceled!');
+                    }
+
+                }
+            });
+
+        }
+    </script>
+
+    <script>
+        // Array of image sources
+        const images = [
+            'https://vietnamtravel.net.vn/media/images/slider/lider%20he/du_lich_he_2022-min.PNG',
+            'https://vietnamtravel.net.vn/media/images/slider/lider%20he/thuong-ve-mien-trung-30-4-he-2022.png'
+        ];
+
+        // Get the image element and buttons
+        let slideImg = document.getElementById('slide-img');
+        let currentIndex = 0;
+        const intervalTime = 3000; // Time between slide transitions (3 seconds)
+
+        // Function to update the image source
+        function updateImage(index) {
+            slideImg.src = images[index];
+        }
+
+        // Function to go to the next image
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % images.length;
+            updateImage(currentIndex);
+        }
+
+        // Function to go to the previous image
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + images.length) % images.length;
+            updateImage(currentIndex);
+        }
+
+        // Automatically change image every interval
+        let slideInterval = setInterval(nextImage, intervalTime);
+
+        // Event listeners for manual navigation
+        document.getElementById('next').addEventListener('click', function () {
+            clearInterval(slideInterval);  // Stop automatic slideshow when manual change occurs
+            nextImage();
+            slideInterval = setInterval(nextImage, intervalTime);  // Restart the interval
+        });
+
+        document.getElementById('prev').addEventListener('click', function () {
+            clearInterval(slideInterval);
+            prevImage();
+            slideInterval = setInterval(nextImage, intervalTime);
+        });
+    </script>
+    @RenderSection("script", false)
+</body>
+
+</html>

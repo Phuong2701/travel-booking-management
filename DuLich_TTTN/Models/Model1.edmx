@@ -1,0 +1,1463 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="DuLichTTTNModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AlbumAnh">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenAlbum" Type="nvarchar" MaxLength="500" />
+          <Property Name="NguoiDang" Type="nvarchar" MaxLength="50" />
+          <Property Name="ThoiGian" Type="datetime" />
+          <Property Name="MoTa" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="CamNangDuLich">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TieuDe" Type="nvarchar" MaxLength="500" />
+          <Property Name="TomTat" Type="nvarchar" MaxLength="500" />
+          <Property Name="HinhAnh" Type="nvarchar" MaxLength="500" />
+          <Property Name="NoiDung" Type="nvarchar(max)" />
+          <Property Name="NgayViet" Type="date" />
+          <Property Name="HienTrangChu" Type="bit" />
+          <Property Name="idChiTietCamNang" Type="int" />
+        </EntityType>
+        <EntityType Name="ChiTietCamNang">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TieuDe1" Type="nvarchar" MaxLength="100" />
+          <Property Name="NoiDung1" Type="nvarchar(max)" />
+          <Property Name="HinhAnh1" Type="nvarchar" MaxLength="500" />
+          <Property Name="TieuDe2" Type="nvarchar" MaxLength="100" />
+          <Property Name="NoiDung2" Type="nvarchar(max)" />
+          <Property Name="HinhAnh2" Type="nvarchar" MaxLength="500" />
+          <Property Name="TieuDe3" Type="nvarchar" MaxLength="100" />
+          <Property Name="NoiDung3" Type="nvarchar(max)" />
+          <Property Name="HinhAnh3" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="ChiTietHotTour">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LichTrinh1" Type="nvarchar" MaxLength="100" />
+          <Property Name="NoiDung1" Type="nvarchar(max)" />
+          <Property Name="HinhAnh1" Type="nvarchar" MaxLength="500" />
+          <Property Name="LichTrinh2" Type="nvarchar" MaxLength="100" />
+          <Property Name="NoiDung2" Type="nvarchar(max)" />
+          <Property Name="HinhAnh2" Type="nvarchar" MaxLength="500" />
+          <Property Name="LichTrinh3" Type="nvarchar" MaxLength="100" />
+          <Property Name="NoiDung3" Type="nvarchar(max)" />
+          <Property Name="HinhAnh3" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="ChiTietTour">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LichTrinh1" Type="nvarchar" MaxLength="100" />
+          <Property Name="NoiDung1" Type="nvarchar(max)" />
+          <Property Name="HinhAnh1" Type="nvarchar" MaxLength="500" />
+          <Property Name="LichTrinh2" Type="nvarchar" MaxLength="100" />
+          <Property Name="NoiDung2" Type="nvarchar(max)" />
+          <Property Name="HinhAnh2" Type="nvarchar" MaxLength="500" />
+          <Property Name="LichTrinh3" Type="nvarchar" MaxLength="100" />
+          <Property Name="NoiDung3" Type="nvarchar(max)" />
+          <Property Name="HinhAnh3" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="ChucNang">
+          <Key>
+            <PropertyRef Name="MaChucNang" />
+          </Key>
+          <Property Name="MaChucNang" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="NhomChuNang" Type="nvarchar" MaxLength="500" />
+          <Property Name="TenChucNang" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="DatTourModel">
+          <Key>
+            <PropertyRef Name="IDDatTour" />
+          </Key>
+          <Property Name="IDDatTour" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="fullName" Type="nvarchar" MaxLength="50" />
+          <Property Name="phone" Type="nvarchar" MaxLength="50" />
+          <Property Name="email" Type="nvarchar" MaxLength="50" />
+          <Property Name="adult" Type="int" />
+          <Property Name="children" Type="int" />
+          <Property Name="startDate" Type="datetime" />
+          <Property Name="message" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="DichVu">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenDichVu" Type="nvarchar" MaxLength="50" />
+          <Property Name="LinkSeo" Type="nvarchar" MaxLength="500" />
+          <Property Name="NoiDung" Type="nvarchar(max)" />
+          <Property Name="HinhAnh" Type="nvarchar" MaxLength="500" />
+          <Property Name="HoatDong" Type="bit" />
+          <Property Name="idLoaiDichVu" Type="int" />
+          <Property Name="NgayViet" Type="datetime" />
+        </EntityType>
+        <EntityType Name="HinhAnh">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="URL" Type="nvarchar" MaxLength="500" />
+          <Property Name="TieuDe" Type="nvarchar" MaxLength="500" />
+          <Property Name="idAlbum" Type="int" />
+        </EntityType>
+        <EntityType Name="HotTour">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TieuDe" Type="nvarchar" MaxLength="500" />
+          <Property Name="HinhAnh" Type="nvarchar" MaxLength="500" />
+          <Property Name="SoNgayDiTour" Type="float" />
+          <Property Name="LichDinhKy" Type="nvarchar" MaxLength="50" />
+          <Property Name="DiaDiem" Type="nvarchar" MaxLength="50" />
+          <Property Name="GiaTour" Type="float" />
+          <Property Name="BaiViet" Type="nvarchar(max)" />
+          <Property Name="SoNguoiToiDa" Type="int" />
+          <Property Name="idLoaiHotTour" Type="int" />
+          <Property Name="idChiTietHotTour" Type="int" />
+        </EntityType>
+        <EntityType Name="KieuTour">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenKieuTour" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="LichKhoiHanh">
+          <Key>
+            <PropertyRef Name="IDTour" />
+          </Key>
+          <Property Name="IDTour" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NoiDen" Type="nvarchar" MaxLength="500" />
+          <Property Name="SoNgay" Type="int" />
+          <Property Name="NgayKhoiHanh" Type="nvarchar" MaxLength="50" />
+          <Property Name="NgayVe" Type="nvarchar" MaxLength="50" />
+          <Property Name="Gia" Type="float" />
+          <Property Name="SoCho" Type="int" />
+          <Property Name="idLoaiLichKhoiHanh" Type="int" />
+        </EntityType>
+        <EntityType Name="LoaiDichVu">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenLoaiDichVu" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="LoaiHotTour">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KieuTourDuLich" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="LoaiLichKhoiHanh">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenLoaiTourKhoiHanh" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="LoaiTour">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Ten" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="MucGia">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Gia" Type="float" />
+        </EntityType>
+        <EntityType Name="PhanQuyen">
+          <Key>
+            <PropertyRef Name="TenDangNhap" />
+            <PropertyRef Name="MaChucNang" />
+          </Key>
+          <Property Name="TenDangNhap" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MaChucNang" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="GhiChu" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="TaiKhoan">
+          <Key>
+            <PropertyRef Name="TenDangNhap" />
+          </Key>
+          <Property Name="TenDangNhap" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MatKhau" Type="nvarchar" MaxLength="500" />
+          <Property Name="TenHienThi" Type="nvarchar" MaxLength="50" />
+          <Property Name="Email" Type="nvarchar" MaxLength="500" />
+          <Property Name="SoDienThoai" Type="nvarchar" MaxLength="500" />
+          <Property Name="Active" Type="bit" />
+          <Property Name="HinhAnh" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="TinhThanh">
+          <Key>
+            <PropertyRef Name="IdTinh" />
+          </Key>
+          <Property Name="IdTinh" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Ten" Type="nvarchar" MaxLength="100" />
+          <Property Name="idKieuTour" Type="int" />
+        </EntityType>
+        <EntityType Name="TourBooking">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="fullname" Type="nvarchar" MaxLength="50" />
+          <Property Name="phone" Type="nvarchar" MaxLength="50" />
+          <Property Name="email" Type="nvarchar" MaxLength="50" />
+          <Property Name="adult" Type="int" />
+          <Property Name="children" Type="int" />
+          <Property Name="startDate" Type="datetime" />
+          <Property Name="message" Type="nvarchar" MaxLength="200" />
+          <Property Name="IdDatTour" Type="int" />
+          <Property Name="status" Type="nvarchar" MaxLength="50" />
+          <Property Name="IDTour" Type="int" />
+        </EntityType>
+        <EntityType Name="TourDuLich">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TieuDe" Type="nvarchar" MaxLength="500" />
+          <Property Name="HinhAnh" Type="nvarchar" MaxLength="500" />
+          <Property Name="SoNgayDiTour" Type="float" />
+          <Property Name="LichDinhKy" Type="nvarchar" MaxLength="50" />
+          <Property Name="DiaDiem" Type="nvarchar" MaxLength="50" />
+          <Property Name="GiaTour" Type="float" />
+          <Property Name="BaiViet" Type="nvarchar(max)" />
+          <Property Name="SoNguoiToiDa" Type="int" />
+          <Property Name="IdTinhThanh" Type="int" />
+          <Property Name="IdMucGia" Type="int" />
+          <Property Name="IdChiTietTour" Type="int" />
+          <Property Name="IdLoaiTour" Type="int" />
+          <Property Name="fullname" Type="nvarchar" MaxLength="50" />
+          <Property Name="phone" Type="nvarchar" MaxLength="50" />
+          <Property Name="email" Type="nvarchar" MaxLength="50" />
+          <Property Name="adult" Type="int" />
+          <Property Name="children" Type="int" />
+          <Property Name="startDate" Type="datetime" />
+          <Property Name="message" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <Association Name="FK_CamNangDuLich_ChiTietCamNang">
+          <End Role="ChiTietCamNang" Type="Self.ChiTietCamNang" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CamNangDuLich" Type="Self.CamNangDuLich" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ChiTietCamNang">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CamNangDuLich">
+              <PropertyRef Name="idChiTietCamNang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DichVu_LoaiDichVu">
+          <End Role="LoaiDichVu" Type="Self.LoaiDichVu" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DichVu" Type="Self.DichVu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LoaiDichVu">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DichVu">
+              <PropertyRef Name="idLoaiDichVu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HinhAnh_AlbumAnh1">
+          <End Role="AlbumAnh" Type="Self.AlbumAnh" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="HinhAnh" Type="Self.HinhAnh" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AlbumAnh">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="HinhAnh">
+              <PropertyRef Name="idAlbum" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HotTour_ChiTietHotTour">
+          <End Role="ChiTietHotTour" Type="Self.ChiTietHotTour" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="HotTour" Type="Self.HotTour" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ChiTietHotTour">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="HotTour">
+              <PropertyRef Name="idChiTietHotTour" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HotTour_LoaiHotTour">
+          <End Role="LoaiHotTour" Type="Self.LoaiHotTour" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="HotTour" Type="Self.HotTour" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LoaiHotTour">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="HotTour">
+              <PropertyRef Name="idLoaiHotTour" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LichKhoiHanh_LoaiLichKhoiHanh">
+          <End Role="LoaiLichKhoiHanh" Type="Self.LoaiLichKhoiHanh" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LichKhoiHanh" Type="Self.LichKhoiHanh" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LoaiLichKhoiHanh">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LichKhoiHanh">
+              <PropertyRef Name="idLoaiLichKhoiHanh" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PhanQuyen_ChucNang">
+          <End Role="ChucNang" Type="Self.ChucNang" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PhanQuyen" Type="Self.PhanQuyen" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ChucNang">
+              <PropertyRef Name="MaChucNang" />
+            </Principal>
+            <Dependent Role="PhanQuyen">
+              <PropertyRef Name="MaChucNang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PhanQuyen_TaiKhoan">
+          <End Role="TaiKhoan" Type="Self.TaiKhoan" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PhanQuyen" Type="Self.PhanQuyen" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="TenDangNhap" />
+            </Principal>
+            <Dependent Role="PhanQuyen">
+              <PropertyRef Name="TenDangNhap" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TinhThanh_KieuTour">
+          <End Role="KieuTour" Type="Self.KieuTour" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TinhThanh" Type="Self.TinhThanh" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KieuTour">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TinhThanh">
+              <PropertyRef Name="idKieuTour" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourBooking_DatTourModel">
+          <End Role="DatTourModel" Type="Self.DatTourModel" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TourBooking" Type="Self.TourBooking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DatTourModel">
+              <PropertyRef Name="IDDatTour" />
+            </Principal>
+            <Dependent Role="TourBooking">
+              <PropertyRef Name="IdDatTour" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourBooking_TourDuLich1">
+          <End Role="TourDuLich" Type="Self.TourDuLich" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TourBooking" Type="Self.TourBooking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TourDuLich">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TourBooking">
+              <PropertyRef Name="IDTour" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourDuLich_ChiTietTour">
+          <End Role="ChiTietTour" Type="Self.ChiTietTour" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TourDuLich" Type="Self.TourDuLich" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ChiTietTour">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TourDuLich">
+              <PropertyRef Name="IdChiTietTour" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourDuLich_LoaiTour">
+          <End Role="LoaiTour" Type="Self.LoaiTour" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TourDuLich" Type="Self.TourDuLich" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LoaiTour">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TourDuLich">
+              <PropertyRef Name="IdLoaiTour" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourDuLich_MucGia">
+          <End Role="MucGia" Type="Self.MucGia" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TourDuLich" Type="Self.TourDuLich" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MucGia">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TourDuLich">
+              <PropertyRef Name="IdMucGia" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourDuLich_TinhThanh">
+          <End Role="TinhThanh" Type="Self.TinhThanh" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TourDuLich" Type="Self.TourDuLich" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TinhThanh">
+              <PropertyRef Name="IdTinh" />
+            </Principal>
+            <Dependent Role="TourDuLich">
+              <PropertyRef Name="IdTinhThanh" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DuLichTTTNModelStoreContainer">
+          <EntitySet Name="AlbumAnh" EntityType="Self.AlbumAnh" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CamNangDuLich" EntityType="Self.CamNangDuLich" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ChiTietCamNang" EntityType="Self.ChiTietCamNang" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ChiTietHotTour" EntityType="Self.ChiTietHotTour" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ChiTietTour" EntityType="Self.ChiTietTour" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ChucNang" EntityType="Self.ChucNang" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DatTourModel" EntityType="Self.DatTourModel" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DichVu" EntityType="Self.DichVu" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HinhAnh" EntityType="Self.HinhAnh" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HotTour" EntityType="Self.HotTour" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KieuTour" EntityType="Self.KieuTour" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LichKhoiHanh" EntityType="Self.LichKhoiHanh" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LoaiDichVu" EntityType="Self.LoaiDichVu" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LoaiHotTour" EntityType="Self.LoaiHotTour" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LoaiLichKhoiHanh" EntityType="Self.LoaiLichKhoiHanh" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LoaiTour" EntityType="Self.LoaiTour" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MucGia" EntityType="Self.MucGia" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PhanQuyen" EntityType="Self.PhanQuyen" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TaiKhoan" EntityType="Self.TaiKhoan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TinhThanh" EntityType="Self.TinhThanh" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TourBooking" EntityType="Self.TourBooking" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TourDuLich" EntityType="Self.TourDuLich" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_CamNangDuLich_ChiTietCamNang" Association="Self.FK_CamNangDuLich_ChiTietCamNang">
+            <End Role="ChiTietCamNang" EntitySet="ChiTietCamNang" />
+            <End Role="CamNangDuLich" EntitySet="CamNangDuLich" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DichVu_LoaiDichVu" Association="Self.FK_DichVu_LoaiDichVu">
+            <End Role="LoaiDichVu" EntitySet="LoaiDichVu" />
+            <End Role="DichVu" EntitySet="DichVu" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HinhAnh_AlbumAnh1" Association="Self.FK_HinhAnh_AlbumAnh1">
+            <End Role="AlbumAnh" EntitySet="AlbumAnh" />
+            <End Role="HinhAnh" EntitySet="HinhAnh" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HotTour_ChiTietHotTour" Association="Self.FK_HotTour_ChiTietHotTour">
+            <End Role="ChiTietHotTour" EntitySet="ChiTietHotTour" />
+            <End Role="HotTour" EntitySet="HotTour" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HotTour_LoaiHotTour" Association="Self.FK_HotTour_LoaiHotTour">
+            <End Role="LoaiHotTour" EntitySet="LoaiHotTour" />
+            <End Role="HotTour" EntitySet="HotTour" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LichKhoiHanh_LoaiLichKhoiHanh" Association="Self.FK_LichKhoiHanh_LoaiLichKhoiHanh">
+            <End Role="LoaiLichKhoiHanh" EntitySet="LoaiLichKhoiHanh" />
+            <End Role="LichKhoiHanh" EntitySet="LichKhoiHanh" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PhanQuyen_ChucNang" Association="Self.FK_PhanQuyen_ChucNang">
+            <End Role="ChucNang" EntitySet="ChucNang" />
+            <End Role="PhanQuyen" EntitySet="PhanQuyen" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PhanQuyen_TaiKhoan" Association="Self.FK_PhanQuyen_TaiKhoan">
+            <End Role="TaiKhoan" EntitySet="TaiKhoan" />
+            <End Role="PhanQuyen" EntitySet="PhanQuyen" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TinhThanh_KieuTour" Association="Self.FK_TinhThanh_KieuTour">
+            <End Role="KieuTour" EntitySet="KieuTour" />
+            <End Role="TinhThanh" EntitySet="TinhThanh" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourBooking_DatTourModel" Association="Self.FK_TourBooking_DatTourModel">
+            <End Role="DatTourModel" EntitySet="DatTourModel" />
+            <End Role="TourBooking" EntitySet="TourBooking" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourBooking_TourDuLich1" Association="Self.FK_TourBooking_TourDuLich1">
+            <End Role="TourDuLich" EntitySet="TourDuLich" />
+            <End Role="TourBooking" EntitySet="TourBooking" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourDuLich_ChiTietTour" Association="Self.FK_TourDuLich_ChiTietTour">
+            <End Role="ChiTietTour" EntitySet="ChiTietTour" />
+            <End Role="TourDuLich" EntitySet="TourDuLich" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourDuLich_LoaiTour" Association="Self.FK_TourDuLich_LoaiTour">
+            <End Role="LoaiTour" EntitySet="LoaiTour" />
+            <End Role="TourDuLich" EntitySet="TourDuLich" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourDuLich_MucGia" Association="Self.FK_TourDuLich_MucGia">
+            <End Role="MucGia" EntitySet="MucGia" />
+            <End Role="TourDuLich" EntitySet="TourDuLich" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourDuLich_TinhThanh" Association="Self.FK_TourDuLich_TinhThanh">
+            <End Role="TinhThanh" EntitySet="TinhThanh" />
+            <End Role="TourDuLich" EntitySet="TourDuLich" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DuLichTTTNModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="TourDuLich">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TieuDe" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="HinhAnh" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="SoNgayDiTour" Type="Double" />
+          <Property Name="LichDinhKy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DiaDiem" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GiaTour" Type="Double" />
+          <Property Name="BaiViet" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="SoNguoiToiDa" Type="Int32" />
+          <Property Name="IdTinhThanh" Type="Int32" />
+          <Property Name="IdMucGia" Type="Int32" />
+          <Property Name="IdLoaiTour" Type="Int32" />
+          <NavigationProperty Name="LoaiTour" Relationship="DuLichTTTNModel.FK_TourDuLich_LoaiTour" FromRole="TourDuLich" ToRole="LoaiTour" />
+          <NavigationProperty Name="MucGia" Relationship="DuLichTTTNModel.FK_TourDuLich_MucGia" FromRole="TourDuLich" ToRole="MucGia" />
+          <NavigationProperty Name="TinhThanh" Relationship="DuLichTTTNModel.FK_TourDuLich_TinhThanh" FromRole="TourDuLich" ToRole="TinhThanh" />
+          <Property Name="IdChiTietTour" Type="Int32" />
+          <NavigationProperty Name="ChiTietTour" Relationship="DuLichTTTNModel.FK_TourDuLich_ChiTietTour" FromRole="TourDuLich" ToRole="ChiTietTour" />
+          <Property Name="fullname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="phone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="adult" Type="Int32" />
+          <Property Name="children" Type="Int32" />
+          <Property Name="startDate" Type="DateTime" Precision="3" />
+          <Property Name="message" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TourBookings" Relationship="DuLichTTTNModel.FK_TourBooking_TourDuLich1" FromRole="TourDuLich" ToRole="TourBooking" />
+        </EntityType>
+        <EntityContainer Name="DuLichTTTNEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="TourDuLiches" EntityType="Self.TourDuLich" />
+          <EntitySet Name="LoaiTours" EntityType="DuLichTTTNModel.LoaiTour" />
+          <EntitySet Name="MucGias" EntityType="DuLichTTTNModel.MucGia" />
+          <EntitySet Name="TinhThanhs" EntityType="DuLichTTTNModel.TinhThanh" />
+          <AssociationSet Name="FK_TourDuLich_LoaiTour" Association="DuLichTTTNModel.FK_TourDuLich_LoaiTour">
+            <End Role="LoaiTour" EntitySet="LoaiTours" />
+            <End Role="TourDuLich" EntitySet="TourDuLiches" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourDuLich_MucGia" Association="DuLichTTTNModel.FK_TourDuLich_MucGia">
+            <End Role="MucGia" EntitySet="MucGias" />
+            <End Role="TourDuLich" EntitySet="TourDuLiches" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourDuLich_TinhThanh" Association="DuLichTTTNModel.FK_TourDuLich_TinhThanh">
+            <End Role="TinhThanh" EntitySet="TinhThanhs" />
+            <End Role="TourDuLich" EntitySet="TourDuLiches" />
+          </AssociationSet>
+          <EntitySet Name="CamNangDuLiches" EntityType="DuLichTTTNModel.CamNangDuLich" />
+          <EntitySet Name="DichVus" EntityType="DuLichTTTNModel.DichVu" />
+          <EntitySet Name="sysdiagrams" EntityType="DuLichTTTNModel.sysdiagram" />
+          <EntitySet Name="KieuTours" EntityType="DuLichTTTNModel.KieuTour" />
+          <EntitySet Name="LichKhoiHanhs" EntityType="DuLichTTTNModel.LichKhoiHanh" />
+          <AssociationSet Name="FK_TinhThanh_KieuTour" Association="DuLichTTTNModel.FK_TinhThanh_KieuTour">
+            <End Role="KieuTour" EntitySet="KieuTours" />
+            <End Role="TinhThanh" EntitySet="TinhThanhs" />
+          </AssociationSet>
+          <EntitySet Name="LoaiLichKhoiHanhs" EntityType="DuLichTTTNModel.LoaiLichKhoiHanh" />
+          <AssociationSet Name="FK_LichKhoiHanh_LoaiLichKhoiHanh" Association="DuLichTTTNModel.FK_LichKhoiHanh_LoaiLichKhoiHanh">
+            <End Role="LoaiLichKhoiHanh" EntitySet="LoaiLichKhoiHanhs" />
+            <End Role="LichKhoiHanh" EntitySet="LichKhoiHanhs" />
+          </AssociationSet>
+          <EntitySet Name="LoaiDichVus" EntityType="DuLichTTTNModel.LoaiDichVu" />
+          <AssociationSet Name="FK_DichVu_LoaiDichVu" Association="DuLichTTTNModel.FK_DichVu_LoaiDichVu">
+            <End Role="LoaiDichVu" EntitySet="LoaiDichVus" />
+            <End Role="DichVu" EntitySet="DichVus" />
+          </AssociationSet>
+          <EntitySet Name="HotTours" EntityType="DuLichTTTNModel.HotTour" />
+          <EntitySet Name="LoaiHotTours" EntityType="DuLichTTTNModel.LoaiHotTour" />
+          <AssociationSet Name="FK_HotTour_LoaiHotTour" Association="DuLichTTTNModel.FK_HotTour_LoaiHotTour">
+            <End Role="LoaiHotTour" EntitySet="LoaiHotTours" />
+            <End Role="HotTour" EntitySet="HotTours" />
+          </AssociationSet>
+          <EntitySet Name="ChiTietTours" EntityType="DuLichTTTNModel.ChiTietTour" />
+          <AssociationSet Name="FK_TourDuLich_ChiTietTour" Association="DuLichTTTNModel.FK_TourDuLich_ChiTietTour">
+            <End Role="ChiTietTour" EntitySet="ChiTietTours" />
+            <End Role="TourDuLich" EntitySet="TourDuLiches" />
+          </AssociationSet>
+          <EntitySet Name="ChiTietHotTours" EntityType="DuLichTTTNModel.ChiTietHotTour" />
+          <AssociationSet Name="FK_HotTour_ChiTietHotTour" Association="DuLichTTTNModel.FK_HotTour_ChiTietHotTour">
+            <End Role="ChiTietHotTour" EntitySet="ChiTietHotTours" />
+            <End Role="HotTour" EntitySet="HotTours" />
+          </AssociationSet>
+          <EntitySet Name="ChiTietCamNangs" EntityType="DuLichTTTNModel.ChiTietCamNang" />
+          <AssociationSet Name="FK_CamNangDuLich_ChiTietCamNang" Association="DuLichTTTNModel.FK_CamNangDuLich_ChiTietCamNang">
+            <End Role="ChiTietCamNang" EntitySet="ChiTietCamNangs" />
+            <End Role="CamNangDuLich" EntitySet="CamNangDuLiches" />
+          </AssociationSet>
+          <EntitySet Name="AlbumAnhs" EntityType="DuLichTTTNModel.AlbumAnh" />
+          <EntitySet Name="HinhAnhs" EntityType="DuLichTTTNModel.HinhAnh" />
+          <AssociationSet Name="FK_HinhAnh_AlbumAnh1" Association="DuLichTTTNModel.FK_HinhAnh_AlbumAnh1">
+            <End Role="AlbumAnh" EntitySet="AlbumAnhs" />
+            <End Role="HinhAnh" EntitySet="HinhAnhs" />
+          </AssociationSet>
+          <EntitySet Name="ChucNangs" EntityType="DuLichTTTNModel.ChucNang" />
+          <EntitySet Name="PhanQuyens" EntityType="DuLichTTTNModel.PhanQuyen" />
+          <EntitySet Name="TaiKhoans" EntityType="DuLichTTTNModel.TaiKhoan" />
+          <AssociationSet Name="FK_PhanQuyen_ChucNang" Association="DuLichTTTNModel.FK_PhanQuyen_ChucNang">
+            <End Role="ChucNang" EntitySet="ChucNangs" />
+            <End Role="PhanQuyen" EntitySet="PhanQuyens" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PhanQuyen_TaiKhoan" Association="DuLichTTTNModel.FK_PhanQuyen_TaiKhoan">
+            <End Role="TaiKhoan" EntitySet="TaiKhoans" />
+            <End Role="PhanQuyen" EntitySet="PhanQuyens" />
+          </AssociationSet>
+          <EntitySet Name="DatTourModels" EntityType="DuLichTTTNModel.DatTourModel" />
+          <EntitySet Name="TourBookings" EntityType="DuLichTTTNModel.TourBooking" />
+          <AssociationSet Name="FK_TourBooking_DatTourModel" Association="DuLichTTTNModel.FK_TourBooking_DatTourModel">
+            <End Role="DatTourModel" EntitySet="DatTourModels" />
+            <End Role="TourBooking" EntitySet="TourBookings" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourBooking_TourDuLich1" Association="DuLichTTTNModel.FK_TourBooking_TourDuLich1">
+            <End Role="TourDuLich" EntitySet="TourDuLiches" />
+            <End Role="TourBooking" EntitySet="TourBookings" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="LoaiTour">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Ten" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TourDuLiches" Relationship="DuLichTTTNModel.FK_TourDuLich_LoaiTour" FromRole="LoaiTour" ToRole="TourDuLich" />
+        </EntityType>
+        <EntityType Name="MucGia">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Gia" Type="Double" />
+          <NavigationProperty Name="TourDuLiches" Relationship="DuLichTTTNModel.FK_TourDuLich_MucGia" FromRole="MucGia" ToRole="TourDuLich" />
+        </EntityType>
+        <EntityType Name="TinhThanh">
+          <Key>
+            <PropertyRef Name="IdTinh" />
+          </Key>
+          <Property Name="IdTinh" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Ten" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TourDuLiches" Relationship="DuLichTTTNModel.FK_TourDuLich_TinhThanh" FromRole="TinhThanh" ToRole="TourDuLich" />
+          <Property Name="idKieuTour" Type="Int32" />
+          <NavigationProperty Name="KieuTour" Relationship="DuLichTTTNModel.FK_TinhThanh_KieuTour" FromRole="TinhThanh" ToRole="KieuTour" />
+        </EntityType>
+        <Association Name="FK_TourDuLich_LoaiTour">
+          <End Type="DuLichTTTNModel.LoaiTour" Role="LoaiTour" Multiplicity="0..1" />
+          <End Type="DuLichTTTNModel.TourDuLich" Role="TourDuLich" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LoaiTour">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TourDuLich">
+              <PropertyRef Name="IdLoaiTour" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourDuLich_MucGia">
+          <End Type="DuLichTTTNModel.MucGia" Role="MucGia" Multiplicity="0..1" />
+          <End Type="DuLichTTTNModel.TourDuLich" Role="TourDuLich" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MucGia">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TourDuLich">
+              <PropertyRef Name="IdMucGia" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourDuLich_TinhThanh">
+          <End Type="DuLichTTTNModel.TinhThanh" Role="TinhThanh" Multiplicity="0..1" />
+          <End Type="DuLichTTTNModel.TourDuLich" Role="TourDuLich" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TinhThanh">
+              <PropertyRef Name="IdTinh" />
+            </Principal>
+            <Dependent Role="TourDuLich">
+              <PropertyRef Name="IdTinhThanh" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CamNangDuLich">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="TieuDe" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="TomTat" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="HinhAnh" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="NoiDung" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="NgayViet" Type="DateTime" Precision="0" />
+          <Property Name="HienTrangChu" Type="Boolean" />
+          <Property Name="idChiTietCamNang" Type="Int32" />
+          <NavigationProperty Name="ChiTietCamNang" Relationship="DuLichTTTNModel.FK_CamNangDuLich_ChiTietCamNang" FromRole="CamNangDuLich" ToRole="ChiTietCamNang" />
+        </EntityType>
+        <EntityType Name="DichVu">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenDichVu" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LinkSeo" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="NoiDung" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="HinhAnh" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="HoatDong" Type="Boolean" />
+          <Property Name="idLoaiDichVu" Type="Int32" />
+          <NavigationProperty Name="LoaiDichVu" Relationship="DuLichTTTNModel.FK_DichVu_LoaiDichVu" FromRole="DichVu" ToRole="LoaiDichVu" />
+          <Property Name="NgayViet" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="sysdiagram">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="KieuTour">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenKieuTour" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TinhThanhs" Relationship="DuLichTTTNModel.FK_TinhThanh_KieuTour" FromRole="KieuTour" ToRole="TinhThanh" />
+        </EntityType>
+        <EntityType Name="LichKhoiHanh">
+          <Key>
+            <PropertyRef Name="IDTour" />
+          </Key>
+          <Property Name="IDTour" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NoiDen" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="SoNgay" Type="Int32" />
+          <Property Name="NgayKhoiHanh" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NgayVe" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Gia" Type="Double" />
+          <Property Name="SoCho" Type="Int32" />
+          <Property Name="idLoaiLichKhoiHanh" Type="Int32" />
+          <NavigationProperty Name="LoaiLichKhoiHanh" Relationship="DuLichTTTNModel.FK_LichKhoiHanh_LoaiLichKhoiHanh" FromRole="LichKhoiHanh" ToRole="LoaiLichKhoiHanh" />
+        </EntityType>
+        <Association Name="FK_TinhThanh_KieuTour">
+          <End Type="DuLichTTTNModel.KieuTour" Role="KieuTour" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DuLichTTTNModel.TinhThanh" Role="TinhThanh" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KieuTour">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TinhThanh">
+              <PropertyRef Name="idKieuTour" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="LoaiLichKhoiHanh">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenLoaiTourKhoiHanh" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="LichKhoiHanhs" Relationship="DuLichTTTNModel.FK_LichKhoiHanh_LoaiLichKhoiHanh" FromRole="LoaiLichKhoiHanh" ToRole="LichKhoiHanh" />
+        </EntityType>
+        <Association Name="FK_LichKhoiHanh_LoaiLichKhoiHanh">
+          <End Type="DuLichTTTNModel.LoaiLichKhoiHanh" Role="LoaiLichKhoiHanh" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DuLichTTTNModel.LichKhoiHanh" Role="LichKhoiHanh" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LoaiLichKhoiHanh">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LichKhoiHanh">
+              <PropertyRef Name="idLoaiLichKhoiHanh" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="LoaiDichVu">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenLoaiDichVu" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DichVus" Relationship="DuLichTTTNModel.FK_DichVu_LoaiDichVu" FromRole="LoaiDichVu" ToRole="DichVu" />
+        </EntityType>
+        <Association Name="FK_DichVu_LoaiDichVu">
+          <End Type="DuLichTTTNModel.LoaiDichVu" Role="LoaiDichVu" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DuLichTTTNModel.DichVu" Role="DichVu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LoaiDichVu">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DichVu">
+              <PropertyRef Name="idLoaiDichVu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="HotTour">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TieuDe" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="HinhAnh" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="SoNgayDiTour" Type="Double" />
+          <Property Name="LichDinhKy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DiaDiem" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GiaTour" Type="Double" />
+          <Property Name="BaiViet" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="SoNguoiToiDa" Type="Int32" />
+          <Property Name="idLoaiHotTour" Type="Int32" />
+          <NavigationProperty Name="LoaiHotTour" Relationship="DuLichTTTNModel.FK_HotTour_LoaiHotTour" FromRole="HotTour" ToRole="LoaiHotTour" />
+          <Property Name="idChiTietHotTour" Type="Int32" />
+          <NavigationProperty Name="ChiTietHotTour" Relationship="DuLichTTTNModel.FK_HotTour_ChiTietHotTour" FromRole="HotTour" ToRole="ChiTietHotTour" />
+        </EntityType>
+        <EntityType Name="LoaiHotTour">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KieuTourDuLich" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="HotTours" Relationship="DuLichTTTNModel.FK_HotTour_LoaiHotTour" FromRole="LoaiHotTour" ToRole="HotTour" />
+        </EntityType>
+        <Association Name="FK_HotTour_LoaiHotTour">
+          <End Type="DuLichTTTNModel.LoaiHotTour" Role="LoaiHotTour" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DuLichTTTNModel.HotTour" Role="HotTour" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LoaiHotTour">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="HotTour">
+              <PropertyRef Name="idLoaiHotTour" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ChiTietTour">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LichTrinh1" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="NoiDung1" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="HinhAnh1" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="LichTrinh2" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="NoiDung2" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="HinhAnh2" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="LichTrinh3" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="NoiDung3" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="HinhAnh3" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TourDuLiches" Relationship="DuLichTTTNModel.FK_TourDuLich_ChiTietTour" FromRole="ChiTietTour" ToRole="TourDuLich" />
+        </EntityType>
+        <Association Name="FK_TourDuLich_ChiTietTour">
+          <End Type="DuLichTTTNModel.ChiTietTour" Role="ChiTietTour" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DuLichTTTNModel.TourDuLich" Role="TourDuLich" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ChiTietTour">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TourDuLich">
+              <PropertyRef Name="IdChiTietTour" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ChiTietHotTour">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LichTrinh1" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="NoiDung1" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="HinhAnh1" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="LichTrinh2" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="NoiDung2" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="HinhAnh2" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="LichTrinh3" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="NoiDung3" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="HinhAnh3" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="HotTours" Relationship="DuLichTTTNModel.FK_HotTour_ChiTietHotTour" FromRole="ChiTietHotTour" ToRole="HotTour" />
+        </EntityType>
+        <Association Name="FK_HotTour_ChiTietHotTour">
+          <End Type="DuLichTTTNModel.ChiTietHotTour" Role="ChiTietHotTour" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DuLichTTTNModel.HotTour" Role="HotTour" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ChiTietHotTour">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="HotTour">
+              <PropertyRef Name="idChiTietHotTour" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ChiTietCamNang">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TieuDe1" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="NoiDung1" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="HinhAnh1" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="TieuDe2" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="NoiDung2" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="HinhAnh2" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="TieuDe3" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="NoiDung3" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="HinhAnh3" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CamNangDuLiches" Relationship="DuLichTTTNModel.FK_CamNangDuLich_ChiTietCamNang" FromRole="ChiTietCamNang" ToRole="CamNangDuLich" />
+        </EntityType>
+        <Association Name="FK_CamNangDuLich_ChiTietCamNang">
+          <End Type="DuLichTTTNModel.ChiTietCamNang" Role="ChiTietCamNang" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DuLichTTTNModel.CamNangDuLich" Role="CamNangDuLich" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ChiTietCamNang">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CamNangDuLich">
+              <PropertyRef Name="idChiTietCamNang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AlbumAnh">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenAlbum" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="NguoiDang" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ThoiGian" Type="DateTime" Precision="3" />
+          <Property Name="MoTa" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="HinhAnhs" Relationship="DuLichTTTNModel.FK_HinhAnh_AlbumAnh1" FromRole="AlbumAnh" ToRole="HinhAnh" />
+        </EntityType>
+        <EntityType Name="HinhAnh">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="URL" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="TieuDe" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="idAlbum" Type="Int32" />
+          <NavigationProperty Name="AlbumAnh" Relationship="DuLichTTTNModel.FK_HinhAnh_AlbumAnh1" FromRole="HinhAnh" ToRole="AlbumAnh" />
+        </EntityType>
+        <Association Name="FK_HinhAnh_AlbumAnh1">
+          <End Type="DuLichTTTNModel.AlbumAnh" Role="AlbumAnh" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DuLichTTTNModel.HinhAnh" Role="HinhAnh" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AlbumAnh">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="HinhAnh">
+              <PropertyRef Name="idAlbum" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ChucNang">
+          <Key>
+            <PropertyRef Name="MaChucNang" />
+          </Key>
+          <Property Name="MaChucNang" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="NhomChuNang" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="TenChucNang" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="PhanQuyens" Relationship="DuLichTTTNModel.FK_PhanQuyen_ChucNang" FromRole="ChucNang" ToRole="PhanQuyen" />
+        </EntityType>
+        <EntityType Name="PhanQuyen">
+          <Key>
+            <PropertyRef Name="TenDangNhap" />
+            <PropertyRef Name="MaChucNang" />
+          </Key>
+          <Property Name="TenDangNhap" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MaChucNang" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="GhiChu" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ChucNang" Relationship="DuLichTTTNModel.FK_PhanQuyen_ChucNang" FromRole="PhanQuyen" ToRole="ChucNang" />
+          <NavigationProperty Name="TaiKhoan" Relationship="DuLichTTTNModel.FK_PhanQuyen_TaiKhoan" FromRole="PhanQuyen" ToRole="TaiKhoan" />
+        </EntityType>
+        <EntityType Name="TaiKhoan">
+          <Key>
+            <PropertyRef Name="TenDangNhap" />
+          </Key>
+          <Property Name="TenDangNhap" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MatKhau" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="TenHienThi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="SoDienThoai" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Active" Type="Boolean" />
+          <Property Name="HinhAnh" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="PhanQuyens" Relationship="DuLichTTTNModel.FK_PhanQuyen_TaiKhoan" FromRole="TaiKhoan" ToRole="PhanQuyen" />
+        </EntityType>
+        <Association Name="FK_PhanQuyen_ChucNang">
+          <End Type="DuLichTTTNModel.ChucNang" Role="ChucNang" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DuLichTTTNModel.PhanQuyen" Role="PhanQuyen" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ChucNang">
+              <PropertyRef Name="MaChucNang" />
+            </Principal>
+            <Dependent Role="PhanQuyen">
+              <PropertyRef Name="MaChucNang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PhanQuyen_TaiKhoan">
+          <End Type="DuLichTTTNModel.TaiKhoan" Role="TaiKhoan" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DuLichTTTNModel.PhanQuyen" Role="PhanQuyen" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="TenDangNhap" />
+            </Principal>
+            <Dependent Role="PhanQuyen">
+              <PropertyRef Name="TenDangNhap" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="DatTourModel">
+          <Key>
+            <PropertyRef Name="IDDatTour" />
+          </Key>
+          <Property Name="IDDatTour" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="fullName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="phone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="adult" Type="Int32" />
+          <Property Name="children" Type="Int32" />
+          <Property Name="startDate" Type="DateTime" Precision="3" />
+          <Property Name="message" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TourBookings" Relationship="DuLichTTTNModel.FK_TourBooking_DatTourModel" FromRole="DatTourModel" ToRole="TourBooking" />
+        </EntityType>
+        <EntityType Name="TourBooking">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="fullname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="phone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="adult" Type="Int32" />
+          <Property Name="children" Type="Int32" />
+          <Property Name="startDate" Type="DateTime" Precision="3" />
+          <Property Name="message" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="IdDatTour" Type="Int32" />
+          <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IDTour" Type="Int32" />
+          <NavigationProperty Name="DatTourModel" Relationship="DuLichTTTNModel.FK_TourBooking_DatTourModel" FromRole="TourBooking" ToRole="DatTourModel" />
+          <NavigationProperty Name="TourDuLich" Relationship="DuLichTTTNModel.FK_TourBooking_TourDuLich1" FromRole="TourBooking" ToRole="TourDuLich" />
+        </EntityType>
+        <Association Name="FK_TourBooking_DatTourModel">
+          <End Type="DuLichTTTNModel.DatTourModel" Role="DatTourModel" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DuLichTTTNModel.TourBooking" Role="TourBooking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DatTourModel">
+              <PropertyRef Name="IDDatTour" />
+            </Principal>
+            <Dependent Role="TourBooking">
+              <PropertyRef Name="IdDatTour" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourBooking_TourDuLich1">
+          <End Type="DuLichTTTNModel.TourDuLich" Role="TourDuLich" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DuLichTTTNModel.TourBooking" Role="TourBooking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TourDuLich">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TourBooking">
+              <PropertyRef Name="IDTour" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="DuLichTTTNModelStoreContainer" CdmEntityContainer="DuLichTTTNEntities">
+          <EntitySetMapping Name="TourDuLiches">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.TourDuLich">
+              <MappingFragment StoreEntitySet="TourDuLich">
+                <ScalarProperty Name="message" ColumnName="message" />
+                <ScalarProperty Name="startDate" ColumnName="startDate" />
+                <ScalarProperty Name="children" ColumnName="children" />
+                <ScalarProperty Name="adult" ColumnName="adult" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="fullname" ColumnName="fullname" />
+                <ScalarProperty Name="IdChiTietTour" ColumnName="IdChiTietTour" />
+                <ScalarProperty Name="IdLoaiTour" ColumnName="IdLoaiTour" />
+                <ScalarProperty Name="IdMucGia" ColumnName="IdMucGia" />
+                <ScalarProperty Name="IdTinhThanh" ColumnName="IdTinhThanh" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
+                <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+                <ScalarProperty Name="SoNgayDiTour" ColumnName="SoNgayDiTour" />
+                <ScalarProperty Name="LichDinhKy" ColumnName="LichDinhKy" />
+                <ScalarProperty Name="DiaDiem" ColumnName="DiaDiem" />
+                <ScalarProperty Name="GiaTour" ColumnName="GiaTour" />
+                <ScalarProperty Name="BaiViet" ColumnName="BaiViet" />
+                <ScalarProperty Name="SoNguoiToiDa" ColumnName="SoNguoiToiDa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LoaiTours">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.LoaiTour">
+              <MappingFragment StoreEntitySet="LoaiTour">
+                <ScalarProperty Name="Ten" ColumnName="Ten" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MucGias">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.MucGia">
+              <MappingFragment StoreEntitySet="MucGia">
+                <ScalarProperty Name="Gia" ColumnName="Gia" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TinhThanhs">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.TinhThanh">
+              <MappingFragment StoreEntitySet="TinhThanh">
+                <ScalarProperty Name="idKieuTour" ColumnName="idKieuTour" />
+                <ScalarProperty Name="Ten" ColumnName="Ten" />
+                <ScalarProperty Name="IdTinh" ColumnName="IdTinh" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CamNangDuLiches">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.CamNangDuLich">
+              <MappingFragment StoreEntitySet="CamNangDuLich">
+                <ScalarProperty Name="idChiTietCamNang" ColumnName="idChiTietCamNang" />
+                <ScalarProperty Name="HienTrangChu" ColumnName="HienTrangChu" />
+                <ScalarProperty Name="NgayViet" ColumnName="NgayViet" />
+                <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+                <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+                <ScalarProperty Name="TomTat" ColumnName="TomTat" />
+                <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DichVus">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.DichVu">
+              <MappingFragment StoreEntitySet="DichVu">
+                <ScalarProperty Name="NgayViet" ColumnName="NgayViet" />
+                <ScalarProperty Name="idLoaiDichVu" ColumnName="idLoaiDichVu" />
+                <ScalarProperty Name="HoatDong" ColumnName="HoatDong" />
+                <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+                <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+                <ScalarProperty Name="LinkSeo" ColumnName="LinkSeo" />
+                <ScalarProperty Name="TenDichVu" ColumnName="TenDichVu" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.sysdiagram">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="definition" ColumnName="definition" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KieuTours">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.KieuTour">
+              <MappingFragment StoreEntitySet="KieuTour">
+                <ScalarProperty Name="TenKieuTour" ColumnName="TenKieuTour" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LichKhoiHanhs">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.LichKhoiHanh">
+              <MappingFragment StoreEntitySet="LichKhoiHanh">
+                <ScalarProperty Name="idLoaiLichKhoiHanh" ColumnName="idLoaiLichKhoiHanh" />
+                <ScalarProperty Name="SoCho" ColumnName="SoCho" />
+                <ScalarProperty Name="Gia" ColumnName="Gia" />
+                <ScalarProperty Name="NgayVe" ColumnName="NgayVe" />
+                <ScalarProperty Name="NgayKhoiHanh" ColumnName="NgayKhoiHanh" />
+                <ScalarProperty Name="SoNgay" ColumnName="SoNgay" />
+                <ScalarProperty Name="NoiDen" ColumnName="NoiDen" />
+                <ScalarProperty Name="IDTour" ColumnName="IDTour" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LoaiLichKhoiHanhs">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.LoaiLichKhoiHanh">
+              <MappingFragment StoreEntitySet="LoaiLichKhoiHanh">
+                <ScalarProperty Name="TenLoaiTourKhoiHanh" ColumnName="TenLoaiTourKhoiHanh" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LoaiDichVus">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.LoaiDichVu">
+              <MappingFragment StoreEntitySet="LoaiDichVu">
+                <ScalarProperty Name="TenLoaiDichVu" ColumnName="TenLoaiDichVu" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HotTours">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.HotTour">
+              <MappingFragment StoreEntitySet="HotTour">
+                <ScalarProperty Name="idChiTietHotTour" ColumnName="idChiTietHotTour" />
+                <ScalarProperty Name="idLoaiHotTour" ColumnName="idLoaiHotTour" />
+                <ScalarProperty Name="SoNguoiToiDa" ColumnName="SoNguoiToiDa" />
+                <ScalarProperty Name="BaiViet" ColumnName="BaiViet" />
+                <ScalarProperty Name="GiaTour" ColumnName="GiaTour" />
+                <ScalarProperty Name="DiaDiem" ColumnName="DiaDiem" />
+                <ScalarProperty Name="LichDinhKy" ColumnName="LichDinhKy" />
+                <ScalarProperty Name="SoNgayDiTour" ColumnName="SoNgayDiTour" />
+                <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+                <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LoaiHotTours">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.LoaiHotTour">
+              <MappingFragment StoreEntitySet="LoaiHotTour">
+                <ScalarProperty Name="KieuTourDuLich" ColumnName="KieuTourDuLich" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ChiTietTours">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.ChiTietTour">
+              <MappingFragment StoreEntitySet="ChiTietTour">
+                <ScalarProperty Name="HinhAnh3" ColumnName="HinhAnh3" />
+                <ScalarProperty Name="NoiDung3" ColumnName="NoiDung3" />
+                <ScalarProperty Name="LichTrinh3" ColumnName="LichTrinh3" />
+                <ScalarProperty Name="HinhAnh2" ColumnName="HinhAnh2" />
+                <ScalarProperty Name="NoiDung2" ColumnName="NoiDung2" />
+                <ScalarProperty Name="LichTrinh2" ColumnName="LichTrinh2" />
+                <ScalarProperty Name="HinhAnh1" ColumnName="HinhAnh1" />
+                <ScalarProperty Name="NoiDung1" ColumnName="NoiDung1" />
+                <ScalarProperty Name="LichTrinh1" ColumnName="LichTrinh1" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ChiTietHotTours">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.ChiTietHotTour">
+              <MappingFragment StoreEntitySet="ChiTietHotTour">
+                <ScalarProperty Name="HinhAnh3" ColumnName="HinhAnh3" />
+                <ScalarProperty Name="NoiDung3" ColumnName="NoiDung3" />
+                <ScalarProperty Name="LichTrinh3" ColumnName="LichTrinh3" />
+                <ScalarProperty Name="HinhAnh2" ColumnName="HinhAnh2" />
+                <ScalarProperty Name="NoiDung2" ColumnName="NoiDung2" />
+                <ScalarProperty Name="LichTrinh2" ColumnName="LichTrinh2" />
+                <ScalarProperty Name="HinhAnh1" ColumnName="HinhAnh1" />
+                <ScalarProperty Name="NoiDung1" ColumnName="NoiDung1" />
+                <ScalarProperty Name="LichTrinh1" ColumnName="LichTrinh1" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ChiTietCamNangs">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.ChiTietCamNang">
+              <MappingFragment StoreEntitySet="ChiTietCamNang">
+                <ScalarProperty Name="HinhAnh3" ColumnName="HinhAnh3" />
+                <ScalarProperty Name="NoiDung3" ColumnName="NoiDung3" />
+                <ScalarProperty Name="TieuDe3" ColumnName="TieuDe3" />
+                <ScalarProperty Name="HinhAnh2" ColumnName="HinhAnh2" />
+                <ScalarProperty Name="NoiDung2" ColumnName="NoiDung2" />
+                <ScalarProperty Name="TieuDe2" ColumnName="TieuDe2" />
+                <ScalarProperty Name="HinhAnh1" ColumnName="HinhAnh1" />
+                <ScalarProperty Name="NoiDung1" ColumnName="NoiDung1" />
+                <ScalarProperty Name="TieuDe1" ColumnName="TieuDe1" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AlbumAnhs">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.AlbumAnh">
+              <MappingFragment StoreEntitySet="AlbumAnh">
+                <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+                <ScalarProperty Name="ThoiGian" ColumnName="ThoiGian" />
+                <ScalarProperty Name="NguoiDang" ColumnName="NguoiDang" />
+                <ScalarProperty Name="TenAlbum" ColumnName="TenAlbum" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HinhAnhs">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.HinhAnh">
+              <MappingFragment StoreEntitySet="HinhAnh">
+                <ScalarProperty Name="idAlbum" ColumnName="idAlbum" />
+                <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
+                <ScalarProperty Name="URL" ColumnName="URL" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ChucNangs">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.ChucNang">
+              <MappingFragment StoreEntitySet="ChucNang">
+                <ScalarProperty Name="TenChucNang" ColumnName="TenChucNang" />
+                <ScalarProperty Name="NhomChuNang" ColumnName="NhomChuNang" />
+                <ScalarProperty Name="MaChucNang" ColumnName="MaChucNang" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PhanQuyens">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.PhanQuyen">
+              <MappingFragment StoreEntitySet="PhanQuyen">
+                <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+                <ScalarProperty Name="MaChucNang" ColumnName="MaChucNang" />
+                <ScalarProperty Name="TenDangNhap" ColumnName="TenDangNhap" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TaiKhoans">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.TaiKhoan">
+              <MappingFragment StoreEntitySet="TaiKhoan">
+                <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="SoDienThoai" ColumnName="SoDienThoai" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="TenHienThi" ColumnName="TenHienThi" />
+                <ScalarProperty Name="MatKhau" ColumnName="MatKhau" />
+                <ScalarProperty Name="TenDangNhap" ColumnName="TenDangNhap" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DatTourModels">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.DatTourModel">
+              <MappingFragment StoreEntitySet="DatTourModel">
+                <ScalarProperty Name="message" ColumnName="message" />
+                <ScalarProperty Name="startDate" ColumnName="startDate" />
+                <ScalarProperty Name="children" ColumnName="children" />
+                <ScalarProperty Name="adult" ColumnName="adult" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="fullName" ColumnName="fullName" />
+                <ScalarProperty Name="IDDatTour" ColumnName="IDDatTour" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TourBookings">
+            <EntityTypeMapping TypeName="DuLichTTTNModel.TourBooking">
+              <MappingFragment StoreEntitySet="TourBooking">
+                <ScalarProperty Name="IDTour" ColumnName="IDTour" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="IdDatTour" ColumnName="IdDatTour" />
+                <ScalarProperty Name="message" ColumnName="message" />
+                <ScalarProperty Name="startDate" ColumnName="startDate" />
+                <ScalarProperty Name="children" ColumnName="children" />
+                <ScalarProperty Name="adult" ColumnName="adult" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="fullname" ColumnName="fullname" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

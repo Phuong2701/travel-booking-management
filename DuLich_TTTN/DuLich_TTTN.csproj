@@ -1,0 +1,2096 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{AF9E936A-3B20-4B64-B2B8-CF0318595E63}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DuLich_TTTN</RootNamespace>
+    <AssemblyName>DuLich_TTTN</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44305</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TypeScriptToolsVersion>4.3</TypeScriptToolsVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CKFinder, Version=2.4.1.2663, Culture=neutral, PublicKeyToken=579e7adc719a1423, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>D:\Finder\CKFinder.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="PagedList, Version=1.17.0.0, Culture=neutral, PublicKeyToken=abbb863e9397c5e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\PagedList.1.17.0.0\lib\net40\PagedList.dll</HintPath>
+    </Reference>
+    <Reference Include="PagedList.Mvc, Version=4.5.0.0, Culture=neutral, PublicKeyToken=abbb863e9397c5e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\PagedList.Mvc.4.5.0.0\lib\net40\PagedList.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Web.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.7\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.7\lib\net45\System.Web.Webpages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Deployment">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.7\lib\net45\System.Web.Webpages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.7\lib\net45\System.Web.Webpages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Helpers">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.7\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.7\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\Admin\Assets\css\style.css" />
+    <Content Include="Areas\Admin\Assets\img\apple-touch-icon.png" />
+    <Content Include="Areas\Admin\Assets\img\card.jpg" />
+    <Content Include="Areas\Admin\Assets\img\favicon.png" />
+    <Content Include="Areas\Admin\Assets\img\logo.png" />
+    <Content Include="Areas\Admin\Assets\img\messages-1.jpg" />
+    <Content Include="Areas\Admin\Assets\img\messages-2.jpg" />
+    <Content Include="Areas\Admin\Assets\img\messages-3.jpg" />
+    <Content Include="Areas\Admin\Assets\img\news-1.jpg" />
+    <Content Include="Areas\Admin\Assets\img\news-2.jpg" />
+    <Content Include="Areas\Admin\Assets\img\news-3.jpg" />
+    <Content Include="Areas\Admin\Assets\img\news-4.jpg" />
+    <Content Include="Areas\Admin\Assets\img\news-5.jpg" />
+    <Content Include="Areas\Admin\Assets\img\not-found.svg" />
+    <Content Include="Areas\Admin\Assets\img\product-1.jpg" />
+    <Content Include="Areas\Admin\Assets\img\product-2.jpg" />
+    <Content Include="Areas\Admin\Assets\img\product-3.jpg" />
+    <Content Include="Areas\Admin\Assets\img\product-4.jpg" />
+    <Content Include="Areas\Admin\Assets\img\product-5.jpg" />
+    <Content Include="Areas\Admin\Assets\img\profile-img.jpg" />
+    <Content Include="Areas\Admin\Assets\img\slides-1.jpg" />
+    <Content Include="Areas\Admin\Assets\img\slides-2.jpg" />
+    <Content Include="Areas\Admin\Assets\img\slides-3.jpg" />
+    <Content Include="Areas\Admin\Assets\js\main.js" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\apexcharts.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap-icons\bootstrap-icons.css" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap-icons\index.html" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-grid.css" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-grid.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-grid.rtl.css" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-grid.rtl.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-reboot.css" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-reboot.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-reboot.rtl.css" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-utilities.css" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-utilities.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-utilities.rtl.css" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap.css" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap.rtl.css" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap.rtl.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\js\bootstrap.bundle.js" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\js\bootstrap.bundle.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\js\bootstrap.esm.js" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\js\bootstrap.esm.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\js\bootstrap.js" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\js\bootstrap.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\boxicons\css\animations.css" />
+    <Content Include="Areas\Admin\Assets\vendor\boxicons\css\boxicons.css" />
+    <Content Include="Areas\Admin\Assets\vendor\boxicons\css\boxicons.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\boxicons\css\transformations.css" />
+    <Content Include="Areas\Admin\Assets\vendor\boxicons\fonts\boxicons.svg" />
+    <Content Include="Areas\Admin\Assets\vendor\chart.js\chart.esm.js" />
+    <Content Include="Areas\Admin\Assets\vendor\chart.js\chart.js" />
+    <Content Include="Areas\Admin\Assets\vendor\chart.js\chart.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\chart.js\chunks\helpers.segment.js" />
+    <Content Include="Areas\Admin\Assets\vendor\chart.js\helpers.esm.js" />
+    <Content Include="Areas\Admin\Assets\vendor\echarts\echarts.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\echarts\extension\bmap.js" />
+    <Content Include="Areas\Admin\Assets\vendor\echarts\extension\bmap.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\echarts\extension\dataTool.js" />
+    <Content Include="Areas\Admin\Assets\vendor\echarts\extension\dataTool.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\php-email-form\validate.js" />
+    <Content Include="Areas\Admin\Assets\vendor\quill\quill.bubble.css" />
+    <Content Include="Areas\Admin\Assets\vendor\quill\quill.core.css" />
+    <Content Include="Areas\Admin\Assets\vendor\quill\quill.core.js" />
+    <Content Include="Areas\Admin\Assets\vendor\quill\quill.js" />
+    <Content Include="Areas\Admin\Assets\vendor\quill\quill.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\quill\quill.snow.css" />
+    <Content Include="Areas\Admin\Assets\vendor\remixicon\remixicon.css" />
+    <Content Include="Areas\Admin\Assets\vendor\remixicon\remixicon.svg" />
+    <Content Include="Areas\Admin\Assets\vendor\remixicon\remixicon.symbol.svg" />
+    <Content Include="Areas\Admin\Assets\vendor\simple-datatables\simple-datatables.js" />
+    <Content Include="Areas\Admin\Assets\vendor\simple-datatables\style.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\icons\default\icons.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\icons\default\icons.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\icons\default\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\license.txt" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\models\dom\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\models\dom\model.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\models\dom\model.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\advlist\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\advlist\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\advlist\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\anchor\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\anchor\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\anchor\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\autolink\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\autolink\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\autolink\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\autoresize\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\autoresize\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\autoresize\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\autosave\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\autosave\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\autosave\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\charmap\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\charmap\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\charmap\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\codesample\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\codesample\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\codesample\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\code\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\code\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\code\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\directionality\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\directionality\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\directionality\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\emoticons\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\emoticons\js\emojiimages.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\emoticons\js\emojiimages.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\emoticons\js\emojis.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\emoticons\js\emojis.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\emoticons\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\emoticons\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\fullscreen\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\fullscreen\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\fullscreen\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\help\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\help\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\help\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\image\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\image\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\image\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\importcss\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\importcss\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\importcss\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\insertdatetime\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\insertdatetime\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\insertdatetime\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\link\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\link\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\link\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\lists\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\lists\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\lists\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\media\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\media\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\media\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\nonbreaking\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\nonbreaking\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\nonbreaking\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\pagebreak\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\pagebreak\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\pagebreak\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\preview\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\preview\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\preview\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\quickbars\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\quickbars\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\quickbars\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\save\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\save\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\save\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\searchreplace\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\searchreplace\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\searchreplace\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\table\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\table\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\table\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\template\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\template\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\template\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\visualblocks\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\visualblocks\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\visualblocks\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\visualchars\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\visualchars\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\visualchars\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\wordcount\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\wordcount\plugin.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\plugins\wordcount\plugin.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\content\dark\content.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\content\dark\content.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\content\default\content.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\content\default\content.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\content\document\content.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\content\document\content.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\content\tinymce-5-dark\content.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\content\tinymce-5-dark\content.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\content\tinymce-5\content.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\content\tinymce-5\content.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\content\writer\content.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\content\writer\content.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\oxide-dark\content.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\oxide-dark\content.inline.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\oxide-dark\content.inline.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\oxide-dark\content.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\oxide-dark\skin.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\oxide-dark\skin.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\oxide-dark\skin.shadowdom.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\oxide-dark\skin.shadowdom.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\oxide\content.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\oxide\content.inline.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\oxide\content.inline.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\oxide\content.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\oxide\skin.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\oxide\skin.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\oxide\skin.shadowdom.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\oxide\skin.shadowdom.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\tinymce-5-dark\content.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\tinymce-5-dark\content.inline.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\tinymce-5-dark\content.inline.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\tinymce-5-dark\content.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\tinymce-5-dark\skin.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\tinymce-5-dark\skin.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\tinymce-5-dark\skin.shadowdom.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\tinymce-5-dark\skin.shadowdom.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\tinymce-5\content.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\tinymce-5\content.inline.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\tinymce-5\content.inline.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\tinymce-5\content.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\tinymce-5\skin.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\tinymce-5\skin.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\tinymce-5\skin.shadowdom.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\skins\ui\tinymce-5\skin.shadowdom.min.css" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\themes\silver\index.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\themes\silver\theme.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\themes\silver\theme.min.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\tinymce.js" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\tinymce.min.js" />
+    <Content Include="Assets\Template\send1.html" />
+    <Content Include="Assets\Template\send2.html" />
+    <Content Include="Content\Css\Style.css" />
+    <Content Include="Content\Finder\ckeditor\adapters\jquery.js" />
+    <Content Include="Content\Finder\ckeditor\build-config.js" />
+    <Content Include="Content\Finder\ckeditor\ckeditor.js" />
+    <Content Include="Content\Finder\ckeditor\config.js" />
+    <Content Include="Content\Finder\ckeditor\contents.css" />
+    <Content Include="Content\Finder\ckeditor\lang\af.js" />
+    <Content Include="Content\Finder\ckeditor\lang\ar.js" />
+    <Content Include="Content\Finder\ckeditor\lang\az.js" />
+    <Content Include="Content\Finder\ckeditor\lang\bg.js" />
+    <Content Include="Content\Finder\ckeditor\lang\bn.js" />
+    <Content Include="Content\Finder\ckeditor\lang\bs.js" />
+    <Content Include="Content\Finder\ckeditor\lang\ca.js" />
+    <Content Include="Content\Finder\ckeditor\lang\cs.js" />
+    <Content Include="Content\Finder\ckeditor\lang\cy.js" />
+    <Content Include="Content\Finder\ckeditor\lang\da.js" />
+    <Content Include="Content\Finder\ckeditor\lang\de-ch.js" />
+    <Content Include="Content\Finder\ckeditor\lang\de.js" />
+    <Content Include="Content\Finder\ckeditor\lang\el.js" />
+    <Content Include="Content\Finder\ckeditor\lang\en-au.js" />
+    <Content Include="Content\Finder\ckeditor\lang\en-ca.js" />
+    <Content Include="Content\Finder\ckeditor\lang\en-gb.js" />
+    <Content Include="Content\Finder\ckeditor\lang\en.js" />
+    <Content Include="Content\Finder\ckeditor\lang\eo.js" />
+    <Content Include="Content\Finder\ckeditor\lang\es.js" />
+    <Content Include="Content\Finder\ckeditor\lang\et.js" />
+    <Content Include="Content\Finder\ckeditor\lang\eu.js" />
+    <Content Include="Content\Finder\ckeditor\lang\fa.js" />
+    <Content Include="Content\Finder\ckeditor\lang\fi.js" />
+    <Content Include="Content\Finder\ckeditor\lang\fo.js" />
+    <Content Include="Content\Finder\ckeditor\lang\fr-ca.js" />
+    <Content Include="Content\Finder\ckeditor\lang\fr.js" />
+    <Content Include="Content\Finder\ckeditor\lang\gl.js" />
+    <Content Include="Content\Finder\ckeditor\lang\gu.js" />
+    <Content Include="Content\Finder\ckeditor\lang\he.js" />
+    <Content Include="Content\Finder\ckeditor\lang\hi.js" />
+    <Content Include="Content\Finder\ckeditor\lang\hr.js" />
+    <Content Include="Content\Finder\ckeditor\lang\hu.js" />
+    <Content Include="Content\Finder\ckeditor\lang\id.js" />
+    <Content Include="Content\Finder\ckeditor\lang\is.js" />
+    <Content Include="Content\Finder\ckeditor\lang\it.js" />
+    <Content Include="Content\Finder\ckeditor\lang\ja.js" />
+    <Content Include="Content\Finder\ckeditor\lang\ka.js" />
+    <Content Include="Content\Finder\ckeditor\lang\km.js" />
+    <Content Include="Content\Finder\ckeditor\lang\ko.js" />
+    <Content Include="Content\Finder\ckeditor\lang\ku.js" />
+    <Content Include="Content\Finder\ckeditor\lang\lt.js" />
+    <Content Include="Content\Finder\ckeditor\lang\lv.js" />
+    <Content Include="Content\Finder\ckeditor\lang\mk.js" />
+    <Content Include="Content\Finder\ckeditor\lang\mn.js" />
+    <Content Include="Content\Finder\ckeditor\lang\ms.js" />
+    <Content Include="Content\Finder\ckeditor\lang\nb.js" />
+    <Content Include="Content\Finder\ckeditor\lang\nl.js" />
+    <Content Include="Content\Finder\ckeditor\lang\no.js" />
+    <Content Include="Content\Finder\ckeditor\lang\oc.js" />
+    <Content Include="Content\Finder\ckeditor\lang\pl.js" />
+    <Content Include="Content\Finder\ckeditor\lang\pt-br.js" />
+    <Content Include="Content\Finder\ckeditor\lang\pt.js" />
+    <Content Include="Content\Finder\ckeditor\lang\ro.js" />
+    <Content Include="Content\Finder\ckeditor\lang\ru.js" />
+    <Content Include="Content\Finder\ckeditor\lang\si.js" />
+    <Content Include="Content\Finder\ckeditor\lang\sk.js" />
+    <Content Include="Content\Finder\ckeditor\lang\sl.js" />
+    <Content Include="Content\Finder\ckeditor\lang\sq.js" />
+    <Content Include="Content\Finder\ckeditor\lang\sr-latn.js" />
+    <Content Include="Content\Finder\ckeditor\lang\sr.js" />
+    <Content Include="Content\Finder\ckeditor\lang\sv.js" />
+    <Content Include="Content\Finder\ckeditor\lang\th.js" />
+    <Content Include="Content\Finder\ckeditor\lang\tr.js" />
+    <Content Include="Content\Finder\ckeditor\lang\tt.js" />
+    <Content Include="Content\Finder\ckeditor\lang\ug.js" />
+    <Content Include="Content\Finder\ckeditor\lang\uk.js" />
+    <Content Include="Content\Finder\ckeditor\lang\vi.js" />
+    <Content Include="Content\Finder\ckeditor\lang\zh-cn.js" />
+    <Content Include="Content\Finder\ckeditor\lang\zh.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\a11yhelp.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\af.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\ar.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\az.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\bg.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\ca.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\cs.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\cy.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\da.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\de-ch.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\de.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\el.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\en-gb.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\en.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\eo.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\es.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\et.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\eu.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\fa.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\fi.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\fo.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\fr-ca.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\fr.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\gl.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\gu.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\he.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\hi.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\hr.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\hu.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\id.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\it.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\ja.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\km.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\ko.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\ku.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\lt.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\lv.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\mk.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\mn.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\nb.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\nl.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\no.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\oc.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\pl.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\pt-br.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\pt.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\ro.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\ru.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\si.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\sk.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\sl.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\sq.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\sr-latn.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\sr.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\sv.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\th.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\tr.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\tt.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\ug.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\uk.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\vi.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\zh-cn.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\zh.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\a11yhelp\dialogs\lang\_translationstatus.txt" />
+    <Content Include="Content\Finder\ckeditor\plugins\about\dialogs\about.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\about\dialogs\hidpi\logo_ckeditor.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\about\dialogs\logo_ckeditor.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\clipboard\dialogs\paste.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\colordialog\dialogs\colordialog.css" />
+    <Content Include="Content\Finder\ckeditor\plugins\colordialog\dialogs\colordialog.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\copyformatting\cursors\cursor-disabled.svg" />
+    <Content Include="Content\Finder\ckeditor\plugins\copyformatting\cursors\cursor.svg" />
+    <Content Include="Content\Finder\ckeditor\plugins\copyformatting\styles\copyformatting.css" />
+    <Content Include="Content\Finder\ckeditor\plugins\dialog\dialogDefinition.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\div\dialogs\div.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\find\dialogs\find.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\flash\dialogs\flash.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\flash\images\placeholder.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\forms\dialogs\button.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\forms\dialogs\checkbox.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\forms\dialogs\form.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\forms\dialogs\hiddenfield.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\forms\dialogs\radio.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\forms\dialogs\select.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\forms\dialogs\textarea.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\forms\dialogs\textfield.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\forms\images\hiddenfield.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\icons.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\icons_hidpi.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\iframe\dialogs\iframe.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\iframe\images\placeholder.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\image\dialogs\image.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\image\images\noimage.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\link\dialogs\anchor.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\link\dialogs\link.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\link\images\anchor.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\link\images\hidpi\anchor.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\liststyle\dialogs\liststyle.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\magicline\images\hidpi\icon-rtl.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\magicline\images\hidpi\icon.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\magicline\images\icon-rtl.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\magicline\images\icon.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\pagebreak\images\pagebreak.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\pastefromword\filter\default.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\preview\preview.html" />
+    <Content Include="Content\Finder\ckeditor\plugins\scayt\dialogs\options.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\scayt\dialogs\toolbar.css" />
+    <Content Include="Content\Finder\ckeditor\plugins\scayt\skins\moono-lisa\scayt.css" />
+    <Content Include="Content\Finder\ckeditor\plugins\showblocks\images\block_address.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\showblocks\images\block_blockquote.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\showblocks\images\block_div.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\showblocks\images\block_h1.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\showblocks\images\block_h2.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\showblocks\images\block_h3.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\showblocks\images\block_h4.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\showblocks\images\block_h5.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\showblocks\images\block_h6.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\showblocks\images\block_p.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\showblocks\images\block_pre.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\dialogs\smiley.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\angel_smile.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\angel_smile.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\angry_smile.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\angry_smile.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\broken_heart.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\broken_heart.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\confused_smile.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\confused_smile.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\cry_smile.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\cry_smile.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\devil_smile.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\devil_smile.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\embaressed_smile.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\embarrassed_smile.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\embarrassed_smile.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\envelope.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\envelope.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\heart.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\heart.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\kiss.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\kiss.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\lightbulb.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\lightbulb.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\omg_smile.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\omg_smile.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\regular_smile.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\regular_smile.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\sad_smile.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\sad_smile.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\shades_smile.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\shades_smile.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\teeth_smile.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\teeth_smile.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\thumbs_down.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\thumbs_down.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\thumbs_up.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\thumbs_up.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\tongue_smile.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\tongue_smile.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\tounge_smile.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\whatchutalkingabout_smile.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\whatchutalkingabout_smile.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\wink_smile.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\smiley\images\wink_smile.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\af.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\ar.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\az.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\bg.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\ca.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\cs.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\cy.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\da.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\de-ch.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\de.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\el.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\en-gb.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\en.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\eo.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\es.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\et.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\eu.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\fa.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\fi.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\fr-ca.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\fr.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\gl.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\he.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\hr.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\hu.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\id.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\it.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\ja.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\km.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\ko.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\ku.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\lt.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\lv.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\nb.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\nl.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\no.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\oc.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\pl.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\pt-br.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\pt.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\ru.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\si.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\sk.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\sl.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\sq.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\sv.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\th.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\tr.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\tt.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\ug.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\uk.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\vi.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\zh-cn.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\zh.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\lang\_translationstatus.txt" />
+    <Content Include="Content\Finder\ckeditor\plugins\specialchar\dialogs\specialchar.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\tabletools\dialogs\tableCell.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\table\dialogs\table.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\templates\dialogs\templates.css" />
+    <Content Include="Content\Finder\ckeditor\plugins\templates\dialogs\templates.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\templates\templates\default.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\templates\templates\images\template1.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\templates\templates\images\template2.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\templates\templates\images\template3.gif" />
+    <Content Include="Content\Finder\ckeditor\plugins\wsc\dialogs\ciframe.html" />
+    <Content Include="Content\Finder\ckeditor\plugins\wsc\dialogs\tmpFrameset.html" />
+    <Content Include="Content\Finder\ckeditor\plugins\wsc\dialogs\wsc.css" />
+    <Content Include="Content\Finder\ckeditor\plugins\wsc\dialogs\wsc.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\wsc\dialogs\wsc_ie.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\wsc\skins\moono-lisa\wsc.css" />
+    <Content Include="Content\Finder\ckeditor\plugins\youtube\images\icon.png" />
+    <Content Include="Content\Finder\ckeditor\plugins\youtube\lang\en.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\youtube\lang\ja.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\youtube\lang\pt.js" />
+    <Content Include="Content\Finder\ckeditor\plugins\youtube\plugin.js" />
+    <Content Include="Content\Finder\ckeditor\samples\css\samples.css" />
+    <Content Include="Content\Finder\ckeditor\samples\img\github-top.png" />
+    <Content Include="Content\Finder\ckeditor\samples\img\header-bg.png" />
+    <Content Include="Content\Finder\ckeditor\samples\img\header-separator.png" />
+    <Content Include="Content\Finder\ckeditor\samples\img\logo.png" />
+    <Content Include="Content\Finder\ckeditor\samples\img\navigation-tip.png" />
+    <Content Include="Content\Finder\ckeditor\samples\index.html" />
+    <Content Include="Content\Finder\ckeditor\samples\js\sample.js" />
+    <Content Include="Content\Finder\ckeditor\samples\js\sf.js" />
+    <Content Include="Content\Finder\ckeditor\samples\old\ajax.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\api.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\appendto.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\assets\inlineall\logo.png" />
+    <Content Include="Content\Finder\ckeditor\samples\old\assets\outputxhtml\outputxhtml.css" />
+    <Content Include="Content\Finder\ckeditor\samples\old\assets\posteddata.php" />
+    <Content Include="Content\Finder\ckeditor\samples\old\assets\sample.jpg" />
+    <Content Include="Content\Finder\ckeditor\samples\old\assets\uilanguages\languages.js" />
+    <Content Include="Content\Finder\ckeditor\samples\old\datafiltering.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\dialog\assets\my_dialog.js" />
+    <Content Include="Content\Finder\ckeditor\samples\old\dialog\dialog.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\divreplace.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\enterkey\enterkey.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\htmlwriter\assets\outputforflash\outputforflash.swf" />
+    <Content Include="Content\Finder\ckeditor\samples\old\htmlwriter\assets\outputforflash\swfobject.js" />
+    <Content Include="Content\Finder\ckeditor\samples\old\htmlwriter\outputforflash.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\htmlwriter\outputhtml.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\index.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\inlineall.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\inlinebycode.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\inlinetextarea.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\jquery.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\magicline\magicline.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\readonly.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\replacebyclass.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\replacebycode.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\sample.css" />
+    <Content Include="Content\Finder\ckeditor\samples\old\sample.js" />
+    <Content Include="Content\Finder\ckeditor\samples\old\sample_posteddata.php" />
+    <Content Include="Content\Finder\ckeditor\samples\old\tabindex.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\toolbar\toolbar.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\uicolor.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\uilanguages.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\wysiwygarea\fullpage.html" />
+    <Content Include="Content\Finder\ckeditor\samples\old\xhtmlstyle.html" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\css\fontello.css" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\font\fontello.svg" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\font\LICENSE.txt" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\index.html" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\js\abstracttoolbarmodifier.js" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\js\fulltoolbareditor.js" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\js\toolbarmodifier.js" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\js\toolbartextmodifier.js" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\lib\codemirror\codemirror.css" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\lib\codemirror\codemirror.js" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\lib\codemirror\javascript.js" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\lib\codemirror\neo.css" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\lib\codemirror\show-hint.css" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\lib\codemirror\show-hint.js" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\dialog.css" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\dialog_ie.css" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\dialog_ie8.css" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\dialog_iequirks.css" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\editor.css" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\editor_gecko.css" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\editor_ie.css" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\editor_ie8.css" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\editor_iequirks.css" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\icons.png" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\icons_hidpi.png" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\images\arrow.png" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\images\close.png" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\images\hidpi\close.png" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\images\hidpi\lock-open.png" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\images\hidpi\lock.png" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\images\hidpi\refresh.png" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\images\lock-open.png" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\images\lock.png" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\images\refresh.png" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\images\spinner.gif" />
+    <Content Include="Content\Finder\ckeditor\styles.js" />
+    <Content Include="Content\Finder\CKFinder.dll" />
+    <Content Include="Content\Finder\CKFinder.pdb" />
+    <Content Include="Content\Finder\ckfinder\bin\Debug\CKFinder.dll" />
+    <Content Include="Content\Finder\ckfinder\bin\Debug\CKFinder.pdb" />
+    <Content Include="Content\Finder\ckfinder\bin\Release\CKFinder.dll" />
+    <Content Include="Content\Finder\ckfinder\changelog.txt" />
+    <Content Include="Content\Finder\ckfinder\ckfinder.html" />
+    <Content Include="Content\Finder\ckfinder\ckfinder.js" />
+    <Content Include="Content\Finder\ckfinder\ckfinder_v1.js" />
+    <Content Include="Content\Finder\ckfinder\config.ascx" />
+    <Content Include="Content\Finder\ckfinder\config.js" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\connector.aspx" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\Images\hoc-vien\hoai.jpg" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\Images\hoc-vien\mi-hanh.jpg" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\bg.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\ca.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\cs.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\cy.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\da.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\de.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\el.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\en.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\eo.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\es-mx.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\es.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\et.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\fa.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\fi.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\fr.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\gu.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\he.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\hi.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\hr.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\hu.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\it.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\ja.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\lt.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\lv.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\nb.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\nl.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\nn.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\no.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\pl.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\pt-br.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\ro.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\ru.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\sk.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\sl.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\sr.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\sv.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\tr.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\vi.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\zh-cn.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\lang\zh-tw.xml" />
+    <Content Include="Content\Finder\ckfinder\core\connector\aspx\va\background-cpp.jpg" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\001.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\002.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\003.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\004.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\005.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\006.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\007.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\008.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\009.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\010.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\011.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\012.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\013.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\014.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\015.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\header.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\license.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\suggestions.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\files\toc.html" />
+    <Content Include="Content\Finder\ckfinder\help\cs\index.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\001.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\002.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\003.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\004.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\005.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\006.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\007.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\008.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\009.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\010.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\011.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\012.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\013.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\014.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\015.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\header.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\license.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\suggestions.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\files\toc.html" />
+    <Content Include="Content\Finder\ckfinder\help\en\index.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\001.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\002.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\003.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\004.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\005.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\006.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\007.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\008.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\009.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\010.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\011.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\012.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\013.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\header.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\001.png" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\002.gif" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\003.gif" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\004.png" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\005.png" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\006.png" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\007.png" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\008.png" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\009.png" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\010.gif" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\011.png" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\012.png" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\013.png" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\014.gif" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\015.gif" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\016.gif" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\017.gif" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\018.png" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\019.png" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\images\020.png" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\license.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\suggestions.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\files\toc.html" />
+    <Content Include="Content\Finder\ckfinder\help\es-mx\index.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\001.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\002.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\003.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\004.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\005.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\006.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\007.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\008.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\009.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\010.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\011.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\012.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\013.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\header.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\001.png" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\002.gif" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\003.gif" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\004.png" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\005.png" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\006.png" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\007.png" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\008.png" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\009.png" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\010.gif" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\011.png" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\012.png" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\013.png" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\014.gif" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\015.gif" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\016.gif" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\017.gif" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\018.png" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\019.png" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\images\020.png" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\license.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\suggestions.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\files\toc.html" />
+    <Content Include="Content\Finder\ckfinder\help\es\index.html" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\002.gif" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\003.gif" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_basket_clear.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_basket_drag.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_basket_empty.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_basket_file_menu.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_basket_remove.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_already_exists.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_copied.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_delete.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_display_01.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_display_02.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_display_03.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_display_04.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_drag_copy.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_drag_move.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_menu.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_moved.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_pane.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_rename.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_resize.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_resize_both.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_resize_new.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_resize_overwrite.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_resize_resized.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_resize_thumbnails.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_select_hovered.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_select_selected.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_select_unselected.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_view_list.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_file_view_thumbnails.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_folder_collapse.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_folder_copied_from_basket.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_folder_delete.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_folder_expand.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_folder_loading.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_folder_menu.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_folder_moved_from_basket.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_folder_new.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_folder_pane.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_folder_rename.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_folder_select.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_interface.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_menu_arrow.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_menu_arrows.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_resize_lock.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_resize_reset.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_resize_unlock.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_settings.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_status_empty.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_status_file.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_status_folder.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_toolbar.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_toolbar_help.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_toolbar_refresh.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_upload_01.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_upload_03.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_upload_04.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_upload_09.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\images\CKFinder_upload_10.png" />
+    <Content Include="Content\Finder\ckfinder\help\files\other\help.css" />
+    <Content Include="Content\Finder\ckfinder\help\files\other\help.js" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\001.html" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\002.html" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\003.html" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\004.html" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\005.html" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\006.html" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\007.html" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\008.html" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\009.html" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\010.html" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\011.html" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\012.html" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\013.html" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\header.html" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\001.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\002.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\003.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\004.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\005.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\006.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\007.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\008.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\009.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\010.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\011.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\012.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\013.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\014.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\015.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\016.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\017.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\018.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\019.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\images\020.gif" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\license.html" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\suggestions.html" />
+    <Content Include="Content\Finder\ckfinder\help\fi\files\toc.html" />
+    <Content Include="Content\Finder\ckfinder\help\fi\index.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\001.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\002.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\003.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\004.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\005.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\006.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\007.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\008.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\009.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\010.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\011.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\012.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\013.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\header.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\001.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\002.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\003.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\004.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\005.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\006.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\007.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\008.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\009.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\010.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\011.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\012.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\013.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\014.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\015.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\016.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\017.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\018.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\019.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\images\020.gif" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\license.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\suggestions.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\files\toc.html" />
+    <Content Include="Content\Finder\ckfinder\help\lt\index.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\001.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\002.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\003.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\004.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\005.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\006.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\007.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\008.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\009.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\010.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\011.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\012.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\013.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\014.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\015.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\header.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\license.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\suggestions.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\files\toc.html" />
+    <Content Include="Content\Finder\ckfinder\help\pl\index.html" />
+    <Content Include="Content\Finder\ckfinder\lang\bg.js" />
+    <Content Include="Content\Finder\ckfinder\lang\ca.js" />
+    <Content Include="Content\Finder\ckfinder\lang\cs.js" />
+    <Content Include="Content\Finder\ckfinder\lang\cy.js" />
+    <Content Include="Content\Finder\ckfinder\lang\da.js" />
+    <Content Include="Content\Finder\ckfinder\lang\de.js" />
+    <Content Include="Content\Finder\ckfinder\lang\el.js" />
+    <Content Include="Content\Finder\ckfinder\lang\en.js" />
+    <Content Include="Content\Finder\ckfinder\lang\eo.js" />
+    <Content Include="Content\Finder\ckfinder\lang\es-mx.js" />
+    <Content Include="Content\Finder\ckfinder\lang\es.js" />
+    <Content Include="Content\Finder\ckfinder\lang\et.js" />
+    <Content Include="Content\Finder\ckfinder\lang\fa.js" />
+    <Content Include="Content\Finder\ckfinder\lang\fi.js" />
+    <Content Include="Content\Finder\ckfinder\lang\fr.js" />
+    <Content Include="Content\Finder\ckfinder\lang\gu.js" />
+    <Content Include="Content\Finder\ckfinder\lang\he.js" />
+    <Content Include="Content\Finder\ckfinder\lang\hi.js" />
+    <Content Include="Content\Finder\ckfinder\lang\hr.js" />
+    <Content Include="Content\Finder\ckfinder\lang\hu.js" />
+    <Content Include="Content\Finder\ckfinder\lang\it.js" />
+    <Content Include="Content\Finder\ckfinder\lang\ja.js" />
+    <Content Include="Content\Finder\ckfinder\lang\lt.js" />
+    <Content Include="Content\Finder\ckfinder\lang\lv.js" />
+    <Content Include="Content\Finder\ckfinder\lang\nb.js" />
+    <Content Include="Content\Finder\ckfinder\lang\nl.js" />
+    <Content Include="Content\Finder\ckfinder\lang\nn.js" />
+    <Content Include="Content\Finder\ckfinder\lang\no.js" />
+    <Content Include="Content\Finder\ckfinder\lang\pl.js" />
+    <Content Include="Content\Finder\ckfinder\lang\pt-br.js" />
+    <Content Include="Content\Finder\ckfinder\lang\ro.js" />
+    <Content Include="Content\Finder\ckfinder\lang\ru.js" />
+    <Content Include="Content\Finder\ckfinder\lang\sk.js" />
+    <Content Include="Content\Finder\ckfinder\lang\sl.js" />
+    <Content Include="Content\Finder\ckfinder\lang\sr.js" />
+    <Content Include="Content\Finder\ckfinder\lang\sv.js" />
+    <Content Include="Content\Finder\ckfinder\lang\tr.js" />
+    <Content Include="Content\Finder\ckfinder\lang\vi.js" />
+    <Content Include="Content\Finder\ckfinder\lang\zh-cn.js" />
+    <Content Include="Content\Finder\ckfinder\lang\zh-tw.js" />
+    <Content Include="Content\Finder\ckfinder\lang\_translationstatus.txt" />
+    <Content Include="Content\Finder\ckfinder\plugins\dummy\lang\en.js" />
+    <Content Include="Content\Finder\ckfinder\plugins\dummy\lang\pl.js" />
+    <Content Include="Content\Finder\ckfinder\plugins\dummy\plugin.js" />
+    <Content Include="Content\Finder\ckfinder\plugins\fileeditor\bin\Debug\CKFinder_FileEditor.dll" />
+    <Content Include="Content\Finder\ckfinder\plugins\fileeditor\bin\Debug\CKFinder_FileEditor.pdb" />
+    <Content Include="Content\Finder\ckfinder\plugins\fileeditor\bin\Release\CKFinder_FileEditor.dll" />
+    <Content Include="Content\Finder\ckfinder\plugins\fileeditor\bin\Release\CKFinder_FileEditor.pdb" />
+    <Content Include="Content\Finder\ckfinder\plugins\fileeditor\codemirror\lib\codemirror.css" />
+    <Content Include="Content\Finder\ckfinder\plugins\fileeditor\codemirror\lib\codemirror.js" />
+    <Content Include="Content\Finder\ckfinder\plugins\fileeditor\codemirror\mode\clike\clike.js" />
+    <Content Include="Content\Finder\ckfinder\plugins\fileeditor\codemirror\mode\css\css.js" />
+    <Content Include="Content\Finder\ckfinder\plugins\fileeditor\codemirror\mode\htmlmixed\htmlmixed.js" />
+    <Content Include="Content\Finder\ckfinder\plugins\fileeditor\codemirror\mode\javascript\javascript.js" />
+    <Content Include="Content\Finder\ckfinder\plugins\fileeditor\codemirror\mode\xml\xml.js" />
+    <Content Include="Content\Finder\ckfinder\plugins\fileeditor\plugin.js" />
+    <Content Include="Content\Finder\ckfinder\plugins\flashupload\flash\Uploader.swf" />
+    <Content Include="Content\Finder\ckfinder\plugins\flashupload\Uploader.html" />
+    <Content Include="Content\Finder\ckfinder\plugins\gallery\colorbox\colorbox.css" />
+    <Content Include="Content\Finder\ckfinder\plugins\gallery\colorbox\images\border.png" />
+    <Content Include="Content\Finder\ckfinder\plugins\gallery\colorbox\images\controls.png" />
+    <Content Include="Content\Finder\ckfinder\plugins\gallery\colorbox\images\ie6\borderBottomCenter.png" />
+    <Content Include="Content\Finder\ckfinder\plugins\gallery\colorbox\images\ie6\borderBottomLeft.png" />
+    <Content Include="Content\Finder\ckfinder\plugins\gallery\colorbox\images\ie6\borderBottomRight.png" />
+    <Content Include="Content\Finder\ckfinder\plugins\gallery\colorbox\images\ie6\borderMiddleLeft.png" />
+    <Content Include="Content\Finder\ckfinder\plugins\gallery\colorbox\images\ie6\borderMiddleRight.png" />
+    <Content Include="Content\Finder\ckfinder\plugins\gallery\colorbox\images\ie6\borderTopCenter.png" />
+    <Content Include="Content\Finder\ckfinder\plugins\gallery\colorbox\images\ie6\borderTopLeft.png" />
+    <Content Include="Content\Finder\ckfinder\plugins\gallery\colorbox\images\ie6\borderTopRight.png" />
+    <Content Include="Content\Finder\ckfinder\plugins\gallery\colorbox\images\loading.gif" />
+    <Content Include="Content\Finder\ckfinder\plugins\gallery\colorbox\images\loading_background.png" />
+    <Content Include="Content\Finder\ckfinder\plugins\gallery\colorbox\images\overlay.png" />
+    <Content Include="Content\Finder\ckfinder\plugins\gallery\colorbox\jquery.colorbox-min.js" />
+    <Content Include="Content\Finder\ckfinder\plugins\gallery\colorbox\jquery.min.js" />
+    <Content Include="Content\Finder\ckfinder\plugins\gallery\colorbox\license.txt" />
+    <Content Include="Content\Finder\ckfinder\plugins\imageresize\bin\Debug\CKFinder_ImageResize.dll" />
+    <Content Include="Content\Finder\ckfinder\plugins\imageresize\bin\Debug\CKFinder_ImageResize.pdb" />
+    <Content Include="Content\Finder\ckfinder\plugins\imageresize\bin\Release\CKFinder_ImageResize.dll" />
+    <Content Include="Content\Finder\ckfinder\plugins\imageresize\bin\Release\CKFinder_ImageResize.pdb" />
+    <Content Include="Content\Finder\ckfinder\plugins\imageresize\images\mini.gif" />
+    <Content Include="Content\Finder\ckfinder\plugins\imageresize\plugin.js" />
+    <Content Include="Content\Finder\ckfinder\plugins\watermark\bin\Debug\CKFinder_Watermark.dll" />
+    <Content Include="Content\Finder\ckfinder\plugins\watermark\bin\Debug\CKFinder_Watermark.pdb" />
+    <Content Include="Content\Finder\ckfinder\plugins\watermark\bin\Release\CKFinder_Watermark.dll" />
+    <Content Include="Content\Finder\ckfinder\plugins\watermark\bin\Release\CKFinder_Watermark.pdb" />
+    <Content Include="Content\Finder\ckfinder\plugins\watermark\logo.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\app.css" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\host.css" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\ckffolder.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\ckffolderopened.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\ckfminus.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\ckfnothumb.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\ckfplus.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons.png" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\ai.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\avi.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\bmp.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\cs.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\default.icon.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\dll.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\doc.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\docx.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\exe.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\fla.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\gif.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\jpg.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\js.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\mdb.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\mp3.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\ogg.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\pdf.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\ppt.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\pptx.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\rdp.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\swf.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\swt.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\txt.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\vsd.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\xls.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\xlsx.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\xml.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\16\zip.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\ai.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\avi.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\bmp.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\cs.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\default.icon.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\dll.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\doc.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\docx.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\exe.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\fla.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\gif.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\jpg.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\js.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\mdb.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\mp3.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\ogg.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\ogg.png" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\pdf.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\ppt.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\pptx.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\rdp.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\swf.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\swt.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\txt.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\vsd.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\xls.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\xlsx.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\xml.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\icons\32\zip.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\loaders\16x16.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\loaders\32x32.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\spacer.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\sprites.png" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\sprites_ie6.png" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\toolbar\add.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\toolbar\clear_basket.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\toolbar\delete.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\toolbar\download.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\toolbar\help.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\toolbar\maximize.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\toolbar\refresh.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\toolbar\settings.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\images\toolbar\view.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\richcombo.css" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\skin.js" />
+    <Content Include="Content\Finder\ckfinder\skins\kama\uipanel.css" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\app.css" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\host.css" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\ckffolder.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\ckffolderopened.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\ckfminus.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\ckfnothumb.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\ckfplus.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\dialog_sides.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\dialog_sides.png" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\dialog_sides_rtl.png" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons.png" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\ai.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\avi.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\bmp.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\cs.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\default.icon.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\dll.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\doc.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\docx.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\exe.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\fla.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\gif.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\jpg.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\js.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\mdb.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\mp3.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\pdf.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\ppt.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\pptx.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\rdp.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\swf.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\swt.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\txt.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\vsd.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\xls.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\xlsx.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\xml.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\16\zip.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\ai.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\avi.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\bmp.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\cs.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\default.icon.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\dll.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\doc.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\docx.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\exe.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\fla.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\gif.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\jpg.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\js.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\mdb.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\mp3.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\pdf.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\ppt.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\pptx.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\rdp.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\swf.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\swt.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\txt.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\vsd.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\xls.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\xlsx.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\xml.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\icons\32\zip.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\loaders\16x16.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\loaders\32x32.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\spacer.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\sprites.png" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\sprites_ie6.png" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\toolbar\add.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\toolbar\clear_basket.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\toolbar\delete.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\toolbar\download.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\toolbar\help.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\toolbar\maximize.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\toolbar\refresh.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\toolbar\settings.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\toolbar\view.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\images\toolbar_start.gif" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\richcombo.css" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\skin.js" />
+    <Content Include="Content\Finder\ckfinder\skins\v1\uipanel.css" />
+    <Content Include="Content\Js\Events.js" />
+    <Content Include="Content\Plugin\Jquery-confirm\jquery-confirm.css" />
+    <Content Include="Content\Plugin\Jquery-confirm\jquery-confirm.js" />
+    <Content Include="Content\Plugin\Toast\jquery.toast.css" />
+    <Content Include="Content\Plugin\Toast\jquery.toast.js" />
+    <Content Include="Global.asax" />
+    <Content Include="Icons\font-icon\themify-icons\demo-files\demo.css" />
+    <Content Include="Icons\font-icon\themify-icons\fonts\themify.svg" />
+    <Content Include="Icons\font-icon\themify-icons\ie7\ie7.css" />
+    <Content Include="Icons\font-icon\themify-icons\ie7\ie7.js" />
+    <Content Include="Icons\font-icon\themify-icons\index.html" />
+    <Content Include="Icons\font-icon\themify-icons\readme.txt" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\agenda.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\alarm-clock.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\alert.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\align-center.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\align-justify.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\align-left.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\align-right.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\anchor.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\android.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\angle-double-down.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\angle-double-left.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\angle-double-right.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\angle-double-up.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\angle-down.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\angle-left.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\angle-right.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\angle-up.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\announcement.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\apple.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\archive.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\arrow-circle-down.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\arrow-circle-left.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\arrow-circle-right.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\arrow-circle-up.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\arrow-down.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\arrow-left.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\arrow-right.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\arrow-top-left.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\arrow-top-right.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\arrow-up.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\arrow.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\arrows-corner.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\arrows-horizontal.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\arrows-vertical.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\back-left.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\back-right.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\bag.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\bar-chart-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\bar-chart.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\basketball.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\bell.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\blackboard.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\bolt-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\bolt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\book.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\bookmark-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\bookmark.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\briefcase.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\brush-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\brush.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\calendar.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\camera.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\car.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\check-box.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\check.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\clip.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\clipboard.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\close.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\cloud-down.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\cloud-up.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\cloud.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\comment-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\comment.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\comments-smiley.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\comments.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\control-backward.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\control-eject.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\control-forward.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\control-pause.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\control-play.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\control-record.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\control-shuffle.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\control-skip-backward.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\control-skip-forward.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\control-stop.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\credit-card.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\crown.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\css3.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\cup.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\cut.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\dashboard.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\desktop.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\direction-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\direction.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\download.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\dribbble.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\dropbox-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\dropbox.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\drupal.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\email.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\envelope.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\eraser.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\exchange-vertical.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\export.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\eye.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\face-sad.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\face-smile.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\facebook.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\file.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\files.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\filter.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\flag-alt-2.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\flag-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\flag.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\flickr-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\flickr.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\folder.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\fullscreen.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\gallery.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\game.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\gift.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\github.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\google.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\hand-drag.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\hand-open.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\hand-point-down.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\hand-point-left.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\hand-point-right.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\hand-point-up.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\hand-stop.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\harddrive.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\harddrives.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\headphone-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\headphone.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\heart-broken.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\heart.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\help-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\help.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\home.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\html5.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\hummer.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\id-badge.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\image.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\import.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\infinite.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\info-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\info.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\ink-pen.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\instagram.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\Italic.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\joomla.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\jsfiddle.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\key.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layers-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layers.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-accordion-list.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-accordion-merged.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-accordion-separated.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-column2-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-column2.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-column3-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-column3.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-column4-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-column4.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-cta-btn-left.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-cta-btn-right.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-cta-center.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-cta-left.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-cta-right.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-grid2-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-grid2-thumb.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-grid2.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-grid3-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-grid3.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-grid4-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-grid4.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-line-solid.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-list-large-image.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-list-post.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-list-thumb-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-list-thumb.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-media-center-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-media-center.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-media-left-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-media-left.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-media-overlay-alt-2.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-media-overlay-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-media-overlay.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-media-right-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-media-right.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-menu-full.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-menu-separated.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-menu-v.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-menu.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-placeholder.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-sidebar-2.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-sidebar-left.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-sidebar-none.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-sidebar-right.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-slider-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-slider.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-tab-min.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-tab-v.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-tab-window.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-tab.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-width-default-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-width-default.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout-width-full.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\layout.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\light-bulb.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\line-dashed.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\line-dotted.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\line-double.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\link.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\linkedin.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\linux.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\list-ol.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\list.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\location-arrow.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\location-pin.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\lock.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\loop.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\magnet.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\map-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\map.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\marker-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\marker.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\medall-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\medall.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\menu-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\menu.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\microphone-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\microphone.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\microsoft-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\microsoft.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\minus.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\mobile.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\money.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\more-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\more.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\mouse-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\mouse.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\music-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\music.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\na.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\new-window.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\notepad.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\package.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\paint-bucket.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\paint-roller.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\palette.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\panel.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\paragraph.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\pencil-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\pencil-alt2.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\pencil.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\pie-chart.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\pin-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\pin.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\pin2.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\pinterest-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\pinterest.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\plug.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\plus.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\power-off.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\printer.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\pulse.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\quote-left.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\quote-right.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\receipt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\reddit.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\reload.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\rocket.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\rss-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\rss.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\ruler-alt-2.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\ruler-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\ruler-pencil.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\ruler.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\save-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\save.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\search.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\server.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\settings.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\share-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\share.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\sharethis-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\sharethis.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\shield.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\shift-left-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\shift-left.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\shift-right-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\shift-right.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\shine.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\shopping-cart-full.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\shopping-cart.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\shortcode.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\signal.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\skype.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\slice.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\smallcap.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\soundcloud.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\split-h.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\split-v-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\split-v.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\spray.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\stack-overflow.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\stamp.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\star.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\stats-down.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\stats-up.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\support.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\tablet.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\tag.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\target.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\text.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\themify-favicon-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\themify-favicon.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\themify-logo.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\thought.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\thumb-down.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\thumb-up.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\ticket.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\time.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\timer.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\trash.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\trello.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\truck.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\tumblr-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\tumblr.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\twitter-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\twitter.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\underline.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\unlink.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\unlock.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\upload.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\uppercase.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\user.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\vector.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\video-camera.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\video-clapper.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\view-grid.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\view-list-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\view-list.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\vimeo-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\vimeo.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\volume.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\wallet.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\wand.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\wheelchair.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\widget-alt.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\widget.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\widgetized.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\window.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\wordpress.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\world.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\write.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\yahoo.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\youtube.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\zip.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\zoom-in.svg" />
+    <Content Include="Icons\font-icon\themify-icons\SVG\zoom-out.svg" />
+    <Content Include="Icons\font-icon\themify-icons\themify-icons.css" />
+    <Content Include="Images\18_kinhnghiem_vn.jpg" />
+    <Content Include="Images\backtotop.png" />
+    <Content Include="Images\Bali- Indo.jpg" />
+    <Content Include="Images\banner-top.jpg" />
+    <Content Include="Images\bg-form-fot.jpg" />
+    <Content Include="Images\chao-he.png" />
+    <Content Include="Images\chau-au.jpg" />
+    <Content Include="Images\da-nang.jpg" />
+    <Content Include="Images\du-lich-da-nang.jpg" />
+    <Content Include="Images\du-lich-sing 620x283.jpg" />
+    <Content Include="Images\du_lich_he_2022-min.PNG" />
+    <Content Include="Images\en.png" />
+    <Content Include="Images\han-quoc.jpg" />
+    <Content Include="Images\hotline-footer.png" />
+    <Content Include="Images\huychuong.png" />
+    <Content Include="Images\icon-call.png" />
+    <Content Include="Images\icon_mb.png" />
+    <Content Include="Images\ic_mess1.png" />
+    <Content Include="Images\ic_zalo1.png" />
+    <Content Include="Images\logo-viet-nam-travel.png" />
+    <Content Include="Images\logo.png" />
+    <Content Include="Images\new-icon.png" />
+    <Content Include="Images\singapo-malaysia.jpg" />
+    <Content Include="Images\thai-lan.jpg" />
+    <Content Include="Images\thumb_9394578.jpg" />
+    <Content Include="Images\thuong-ve-mien-trung-30-4-he-2022.png" />
+    <Content Include="Images\timthumb.png" />
+    <Content Include="Images\tochuc.jpg" />
+    <Content Include="Images\Untitled-1.jpg" />
+    <Content Include="Images\uytin_24_7.jpg" />
+    <Content Include="Images\vn-travel.png" />
+    <Content Include="Images\vn.png" />
+    <Content Include="Models\Model1.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Model1.Context.cs</LastGenOutput>
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Content>
+    <Content Include="Models\Model1.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.cs</LastGenOutput>
+    </Content>
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\Authentication_check.cs" />
+    <Compile Include="App_Start\CookieHelper.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Areas\Admin\AdminAreaRegistration.cs" />
+    <Compile Include="Areas\Admin\Controllers\AccoutController.cs" />
+    <Compile Include="Areas\Admin\Controllers\AlbumAnhController.cs" />
+    <Compile Include="Areas\Admin\Controllers\BookingController.cs" />
+    <Compile Include="Areas\Admin\Controllers\CamNangDuLichController.cs" />
+    <Compile Include="Areas\Admin\Controllers\HomeAdminController.cs" />
+    <Compile Include="Areas\Admin\Controllers\HotTourController.cs" />
+    <Compile Include="Areas\Admin\Controllers\LichKhoiHanhController.cs" />
+    <Compile Include="Areas\Admin\Controllers\LoaiTourController.cs" />
+    <Compile Include="Areas\Admin\Controllers\MucGiaController.cs" />
+    <Compile Include="Areas\Admin\Controllers\PhanQuyenController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TinhThanhController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TourController.cs" />
+    <Compile Include="Controllers\CamNangController.cs" />
+    <Compile Include="Controllers\DichVuController.cs" />
+    <Compile Include="Controllers\GioiThieuController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\TourDuLichController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AlbumAnh.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BookingDetailViewModel.cs" />
+    <Compile Include="Models\CamNangDuLich.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ChiTietCamNang.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ChiTietHotTour.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ChiTietTour.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ChucNang.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DatTourModel.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DichVu.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\HinhAnh.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\HotTour.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\KieuTour.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LichKhoiHanh.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LoaiDichVu.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LoaiHotTour.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LoaiLichKhoiHanh.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LoaiTour.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\mapAccout.cs" />
+    <Compile Include="Models\mapAlbum.cs" />
+    <Compile Include="Models\mapBooking.cs" />
+    <Compile Include="Models\mapCamNang.cs" />
+    <Compile Include="Models\mapChiTietCamNang.cs" />
+    <Compile Include="Models\mapChiTietHotTour.cs" />
+    <Compile Include="Models\mapChiTietTour.cs" />
+    <Compile Include="Models\mapChucNang.cs" />
+    <Compile Include="Models\mapDichVu.cs" />
+    <Compile Include="Models\mapHinhAnh.cs" />
+    <Compile Include="Models\mapHotTour.cs" />
+    <Compile Include="Models\mapKieuTour.cs" />
+    <Compile Include="Models\mapLichKhoiHanh.cs" />
+    <Compile Include="Models\mapLoaiDichVu.cs" />
+    <Compile Include="Models\mapLoaiHotTour.cs" />
+    <Compile Include="Models\mapLoaiLichKhoiHanh.cs" />
+    <Compile Include="Models\mapLoaiTour.cs" />
+    <Compile Include="Models\mapMucGia.cs" />
+    <Compile Include="Models\mapPhanQuyen.cs" />
+    <Compile Include="Models\mapTinhThanh.cs" />
+    <Compile Include="Models\mapTour.cs" />
+    <Compile Include="Models\Model1.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MucGia.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PhanQuyen.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sysdiagram.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TaiKhoan.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TinhThanh.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TourBooking.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TourDetailsViewModel.cs" />
+    <Compile Include="Models\TourDuLich.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\web.config" />
+    <Content Include="Icons\font-icon\themify-icons\fonts\themify.eot" />
+    <Content Include="Icons\font-icon\themify-icons\fonts\themify.ttf" />
+    <Content Include="Icons\font-icon\themify-icons\fonts\themify.woff" />
+    <Content Include="Icons\font-icon\themify-icons\Themify IconFonts 5-23-2014.json" />
+    <EntityDeploy Include="Models\Model1.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model1.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\Model1.edmx.diagram">
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Content>
+    <Content Include=".editorconfig" />
+    <Content Include="Areas\Admin\Views\web.config" />
+    <Content Include="Areas\Admin\Views\Shared\_LayoutAdmin.cshtml" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\ar.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\ca.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\cs.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\de.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\el.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\en.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\es.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\et.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\fa.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\fi.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\fr.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\he.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\hi.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\hr.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\hu.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\hy.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\id.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\it.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\ja.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\ka.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\ko.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\lt.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\lv.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\nb.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\nl.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\pl.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\pt-br.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\pt.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\rs.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\ru.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\se.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\sk.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\sl.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\sq.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\th.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\tr.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\ua.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\zh-cn.json" />
+    <Content Include="Areas\Admin\Assets\vendor\apexcharts\locales\zh-tw.json" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap-icons\bootstrap-icons.json" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap-icons\fonts\bootstrap-icons.woff" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap-icons\fonts\bootstrap-icons.woff2" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-grid.css.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-grid.min.css.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-grid.rtl.css.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-reboot.css.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-reboot.min.css.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-utilities.css.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-utilities.min.css.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap.css.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap.min.css.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap.rtl.css.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\css\bootstrap.rtl.min.css.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\js\bootstrap.bundle.js.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\js\bootstrap.bundle.min.js.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\js\bootstrap.esm.js.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\js\bootstrap.esm.min.js.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\js\bootstrap.js.map" />
+    <Content Include="Areas\Admin\Assets\vendor\bootstrap\js\bootstrap.min.js.map" />
+    <Content Include="Areas\Admin\Assets\vendor\boxicons\fonts\boxicons.eot" />
+    <Content Include="Areas\Admin\Assets\vendor\boxicons\fonts\boxicons.ttf" />
+    <Content Include="Areas\Admin\Assets\vendor\boxicons\fonts\boxicons.woff" />
+    <Content Include="Areas\Admin\Assets\vendor\boxicons\fonts\boxicons.woff2" />
+    <Content Include="Areas\Admin\Assets\vendor\echarts\extension\bmap.js.map" />
+    <Content Include="Areas\Admin\Assets\vendor\echarts\extension\dataTool.js.map" />
+    <Content Include="Areas\Admin\Assets\vendor\quill\quill.min.js.map" />
+    <Content Include="Areas\Admin\Assets\vendor\remixicon\remixicon.eot" />
+    <Content Include="Areas\Admin\Assets\vendor\remixicon\remixicon.less" />
+    <Content Include="Areas\Admin\Assets\vendor\remixicon\remixicon.ttf" />
+    <Content Include="Areas\Admin\Assets\vendor\remixicon\remixicon.woff" />
+    <Content Include="Areas\Admin\Assets\vendor\remixicon\remixicon.woff2" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\bower.json" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\CHANGELOG.md" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\composer.json" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\package.json" />
+    <Content Include="Areas\Admin\Assets\vendor\tinymce\README.md" />
+    <Content Include="Areas\Admin\Views\HomeAdmin\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\HomeAdmin\Login.cshtml" />
+    <Content Include="Areas\Admin\Views\Tour\DanhSach.cshtml" />
+    <Content Include="Areas\Admin\Views\Tour\ThemMoi.cshtml" />
+    <Content Include="Areas\Admin\Views\Tour\CapNhat.cshtml" />
+    <Content Include="Areas\Admin\Views\Accout\Login.cshtml" />
+    <Content Include="Areas\Admin\Views\LoaiTour\DanhSachLoaiTour.cshtml" />
+    <Content Include="Areas\Admin\Views\LoaiTour\ThemMoi.cshtml" />
+    <Content Include="Areas\Admin\Views\LoaiTour\CapNhat.cshtml" />
+    <Content Include="Areas\Admin\Views\MucGia\DanhSachMucGia.cshtml" />
+    <Content Include="Areas\Admin\Views\MucGia\ThemMoi.cshtml" />
+    <Content Include="Areas\Admin\Views\MucGia\CapNhat.cshtml" />
+    <Content Include="Areas\Admin\Views\TinhThanh\DanhSachTinhThanh.cshtml" />
+    <Content Include="Areas\Admin\Views\TinhThanh\ThemMoi.cshtml" />
+    <Content Include="Areas\Admin\Views\TinhThanh\CapNhat.cshtml" />
+    <Content Include="Areas\Admin\Views\Accout\DanhSachTaiKhoan.cshtml" />
+    <Content Include="Areas\Admin\Views\Accout\CapNhatAnh.cshtml" />
+    <Content Include="Content\Finder\ckeditor\plugins\scayt\CHANGELOG.md" />
+    <Content Include="Content\Finder\ckeditor\plugins\scayt\LICENSE.md" />
+    <Content Include="Content\Finder\ckeditor\plugins\scayt\README.md" />
+    <Content Include="Content\Finder\ckeditor\plugins\wsc\LICENSE.md" />
+    <Content Include="Content\Finder\ckeditor\plugins\wsc\README.md" />
+    <Content Include="Content\Finder\ckeditor\samples\old\htmlwriter\assets\outputforflash\outputforflash.fla" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\font\config.json" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\font\fontello.eot" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\font\fontello.ttf" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\font\fontello.woff" />
+    <Content Include="Content\Finder\ckeditor\samples\toolbarconfigurator\lib\codemirror\LICENSE" />
+    <Content Include="Content\Finder\ckeditor\skins\moono-lisa\readme.md" />
+    <Content Include="Content\Finder\ckfinder\plugins\fileeditor\codemirror\LICENSE" />
+    <Content Include="Content\Finder\ckfinder\userfiles\.htaccess" />
+    <Content Include="Areas\Admin\Views\AlbumAnh\ChiTietAlbum.cshtml" />
+    <Content Include="Areas\Admin\Views\AlbumAnh\ThemMoiHinhAnh.cshtml" />
+    <Content Include="Areas\Admin\Views\Accout\ChiTietTaiKhoan.cshtml" />
+    <Content Include="Areas\Admin\Views\Accout\BaoChuaPhanQuyen.cshtml" />
+    <Content Include="Areas\Admin\Views\Accout\Register.cshtml" />
+    <Content Include="Areas\Admin\Views\PhanQuyen\DanhSachPhanQuyen.cshtml" />
+    <Content Include="Areas\Admin\Views\PhanQuyen\ThemMoi.cshtml" />
+    <Content Include="Areas\Admin\Views\PhanQuyen\CapNhat.cshtml" />
+    <Content Include="Areas\Admin\Views\Accout\CapNhatTaiKhoan.cshtml" />
+    <Content Include="Areas\Admin\Views\AlbumAnh\DanhSachAlbum.cshtml" />
+    <Content Include="Areas\Admin\Views\Booking\DanhSachDatTour.cshtml" />
+    <Content Include="Areas\Admin\Views\CamNangDuLich\DanhSachCamNang.cshtml" />
+    <Content Include="Areas\Admin\Views\HotTour\DanhSachHotTour.cshtml" />
+    <Content Include="Areas\Admin\Views\PhanQuyen\DanhSachChucNang.cshtml" />
+    <Content Include="Areas\Admin\Views\PhanQuyen\ThemMoiChucNang.cshtml" />
+    <Content Include="Areas\Admin\Views\PhanQuyen\CapNhatChucNang.cshtml" />
+    <Content Include="Areas\Admin\Views\Booking\ThemMoi.cshtml" />
+    <Content Include="Areas\Admin\Views\Booking\CapNhat.cshtml" />
+    <Content Include="Areas\Admin\Views\AlbumAnh\DanhSachHinhAnh.cshtml" />
+    <Content Include="Areas\Admin\Views\CamNangDuLich\ThemMoi.cshtml" />
+    <Content Include="Areas\Admin\Views\CamNangDuLich\CapNhat.cshtml" />
+    <Content Include="Areas\Admin\Views\Booking\UpdateBookingStatus.cshtml" />
+    <Content Include="Areas\Admin\Views\HomeAdmin\BookingStatistics.cshtml" />
+    <Content Include="Areas\Admin\Views\Tour\TimKiemTourDuLich.cshtml" />
+    <None Include="packages.config" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Home\Search.cshtml" />
+    <Content Include="Views\Home\TourGiaSoc.cshtml" />
+    <Content Include="Views\Home\TourQuocTe.cshtml" />
+    <Content Include="Views\Home\TourNoiDia.cshtml" />
+    <Content Include="Views\TourDuLich\DanhSach.cshtml" />
+    <Content Include="Views\TourDuLich\DanhSachTrongNuoc.cshtml" />
+    <Content Include="Views\TourDuLich\DanhSachNuocNgoai.cshtml" />
+    <Content Include="Views\TourDuLich\DanhSachKieuTour.cshtml" />
+    <Content Include="Views\TourDuLich\DanhSachLichKhoiHanh.cshtml" />
+    <Content Include="Views\CamNang\DanhSach.cshtml" />
+    <Content Include="Views\DichVu\ThongTinDichVu.cshtml" />
+    <Content Include="Views\TourDuLich\DanhSachTrongNuocTheoTinh.cshtml" />
+    <Content Include="Views\TourDuLich\DanhSachNuocNgoaiTheoTinh.cshtml" />
+    <Content Include="Views\TourDuLich\DanhSachKieuTourTheoLoai.cshtml" />
+    <Content Include="Views\GioiThieu\ThongTinGioiThieu.cshtml" />
+    <Content Include="Views\ChiTietTourDuLich\TourDetails.cshtml" />
+    <Content Include="Views\Home\ChiTietTour.cshtml" />
+    <Content Include="Views\Home\ChiTietTourDuLich.cshtml" />
+    <Content Include="Views\TourDuLich\ChiTietHotTour.cshtml" />
+    <Content Include="Views\TourDuLich\ChiTietHotTourDuLich.cshtml" />
+    <Content Include="Views\CamNang\ChiTietCamNang.cshtml" />
+    <Content Include="Views\Home\DetailBooking.cshtml" />
+    <Content Include="Views\Home\BookingSuccess.cshtml" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Areas\Admin\Data\" />
+    <Folder Include="Areas\Admin\Views\LichKhoiHanh\" />
+    <Folder Include="Data\Avatar\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <TypeScriptCompile Include="Areas\Admin\Assets\vendor\tinymce\tinymce.d.ts" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Common\Common.csproj">
+      <Project>{f1786810-148b-41a1-9bed-f87c408252a0}</Project>
+      <Name>Common</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>59546</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44305/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

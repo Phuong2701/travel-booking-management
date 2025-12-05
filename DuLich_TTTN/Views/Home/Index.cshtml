@@ -1,0 +1,22 @@
+﻿@model List<DuLich_TTTN.Models.TourDuLich>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var loaiTour = new List<DuLich_TTTN.Models.LoaiTour>().ToList();
+
+}
+<!-- start Type-tour-->
+@Html.Action("TourGiaSoc", "Home", new { })
+@Html.Action("TourNoiDia", "Home", new { })
+@Html.Action("TourQuocTe", "Home", new { })
+<!-- end Type-tour-->
+
+
+@*@section script{
+    
+    <script>
+        $.alert({
+            content: 'Chào mừng bạn đã đến với website!',
+        });
+    </script>
+    }*@

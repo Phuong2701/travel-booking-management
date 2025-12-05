@@ -1,0 +1,51 @@
+﻿@model DuLich_TTTN.Models.BookingDetailViewModel
+
+
+@{
+    ViewBag.Title = "Chi Tiết Đặt Tour";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+}
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+<div class="container">
+    <h3>Thông Tin Đặt Tour</h3>
+    <table class="table table-hover">
+        <thead style="background:red;">
+            <tr>
+                <th>Họ tên</th>
+                <th>Điện thoại</th>
+                <th>Email</th>
+                <th>Số khách người lớn</th>
+                <th>Số khách trẻ em</th>
+                <th>Ngày đặt tour</th>
+                <th>Mô tả</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>@Model.booking.fullname</td>
+                <td>@Model.booking.phone</td>
+                <td>@Model.booking.email</td>
+                <td>@Model.booking.adult</td>
+                <td>@Model.booking.children</td>
+                <td>@string.Format("{0:dd/MM/yyyy}",Model.booking.startDate)</td>
+                <td>@Model.booking.message</td>
+            </tr>
+          
+        </tbody>
+    </table>
+</div>
+@section script{
+    <script>
+        $.toast({
+            heading: 'Đăng kí tour thành công!',
+            text: 'Cảm ơn bạn đã đặt tour. Chúng tôi sẽ liên hệ với bạn sớm nhất.',
+            showHideTransition: 'slide',
+            icon: 'success',
+            position: 'top-left'
+        })
+    </script>
+}

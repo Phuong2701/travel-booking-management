@@ -1,0 +1,26 @@
+﻿@model DuLich_TTTN.Models.TourDetailsViewModel
+@{
+    ViewBag.Title = "TourDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="tour-details">
+    <h1>@Model.Tour.TieuDe</h1>
+    <img src="@Model.Tour.HinhAnh" alt="@Model.Tour.TieuDe" />
+    <div>
+        <p><strong>Mã tour:</strong> @Model.Tour.ID</p>
+        <p><strong>Ngày khởi hành:</strong> @Model.Tour.LichDinhKy?.ToString("dd/MM/yyyy")</p>
+        <p><strong>Thời gian:</strong> @Model.Tour.SoNgayDiTour ?? 0 ngày</p>
+        <p><strong>Xuất phát:</strong> @Model.Tour.DiaDiem</p>
+        <p><strong>Giá:</strong> @Model.Tour.GiaTour VNĐ</p>
+    </div>
+
+    <div class="tour-details-info">
+        <h2>Lịch Trình Tour</h2>
+        <p>@Model.ChiTietTour.LichTrinh1</p>
+        <p>@Model.ChiTietTour.NoiDung1</p>
+        <img src="@Model.ChiTietTour.HinhAnh1" alt="Hình ảnh chi tiết tour" />
+    </div>
+</div>
+
+

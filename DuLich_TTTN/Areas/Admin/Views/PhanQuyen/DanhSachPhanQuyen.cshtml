@@ -1,0 +1,54 @@
+﻿@model IEnumerable<DuLich_TTTN.Models.PhanQuyen>
+
+@{
+    ViewBag.Title = "DanhSachPhanQuyen";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    int i = 0;
+}
+
+<div class="container" style="padding:120px;float:right">
+
+    <h2>DANH SÁCH PHÂN QUYỀN</h2>
+
+    <p>
+        <a href="~/Admin/PhanQuyen/ThemMoi">Create</a>
+    </p>
+    <table class="table table-bordered">
+        <tr>
+            <th>STT</th>
+            <th>
+                Tên đăng nhập
+            </th>
+            <th>
+                Mã chức năng
+            </th>
+            <th>
+               Ghi chú
+            </th>
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+
+            i++;
+            <tr>
+                <td>@i</td>
+                <td>
+                    @item.TenDangNhap
+                </td>
+                <td>
+                    @item.MaChucNang
+                </td>
+                <td>
+                   @item.GhiChu
+                </td>
+                <td>
+                    <a href="~/Admin/Tour/CapNhat?tenDangNhap=@item.TenDangNhap">Edit</a>
+                    <a href="#" style="color:red;" onclick="if (confirm('Bạn có chắc chắn xóa không?')) { location.href = '/Admin/Tour/Xoa?tenDangNhap=@item.TenDangNhap' }">Delete</a>
+                </td>
+            </tr>
+        }
+
+    </table>
+</div>

@@ -1,0 +1,206 @@
+﻿@model DuLich_TTTN.Models.TourDuLich
+
+@{
+    ViewBag.Title = "ChiTietTour";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string tieuDe = (string)ViewBag.tieuDe;
+    int? idChiTiet = (int?)ViewBag.idChiTiet;
+    var tourDuLich = new DuLich_TTTN.Models.mapTour().DanhSachLienQuan(tieuDe);
+}
+
+
+<div class="col-12 handbook">
+
+    <div class="col-8 detail-tour">
+        <h1><i class="ti-world"></i> @Model.TieuDe</h1>
+        <img src="@Model.HinhAnh" style="width:100%;height:auto;" />
+
+        <div class="col-md-12 col-xs-12" style="margin-top:20px;">
+            <div class="w100 fl bdesc-dt-right">
+                <div class="col-md-7 col-xs-12 bdesc-dt-right-left">
+                    <table class="table tbct-tour">
+                        <tbody>
+                            <tr>
+                                <td class="td-first" style="text-align: left;">Mã Tour:</td>
+                                <td class="td-second">@Model.ID</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: left;">Lịch khởi hành:</td>
+                                <td>@Model.LichDinhKy</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: left;">Thời gian:</td>
+                                <td>@Model.SoNgayDiTour ngày</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: left;">Xuất phát:</td>
+                                <td>@Model.DiaDiem</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: left;">Lịch trình tour:</td>
+                                <td>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-5 col-xs-12 bdesc-dt-right-right">
+                    <div class="bprice-dt-tour">
+                        <div class="giachitu">Giá chỉ từ</div>
+                        <div class="price-dt-tour col-xs-12">@string.Format("{0:#,0.###}",Model.GiaTour)</div>
+                        <div class="clbook-dt span12">
+                            <span class="booknow btn-dattour buy-booking-tour"><img alt="du lịch" src="https://vietnamtravel.net.vn/assets/desktop/images/btn_register_now.png" class="btn_register_now"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+       
+
+        @Html.Action("ChiTietTourDuLich", "Home", new { idChiTiet = Model.IdChiTietTour })
+
+        
+
+
+
+    </div>
+
+    <div class="col-4">
+        <div style="background: url(https://vietnamtravel.net.vn/assets/desktop/images/bg-support.jpg) no-repeat;
+      background-size: 100% auto; padding: 25px 77px 20px; ">
+            <h3 class="support">hỗ trợ trực tuyến</h3>
+            <div class="detail-container">
+                <ul>
+                    <li>
+                        <div class="detail-main">
+                            <div class="detail-contact">
+                                <span>Mrs. Ngân: </span>
+                                <span>(0913) 073 - 026</span>
+                            </div>
+                            <div class="detail-icon">
+                                <a href="#" class="zalo-ic"><img src="https://vietnamtravel.net.vn/assets/desktop/images/zalo.png" /></a>
+                                <a href="#" class="skype-ic"><img src="https://vietnamtravel.net.vn/assets/desktop/images/skype.png" /></a>
+                                <a href="#" class="call-ic"><img src="https://vietnamtravel.net.vn/assets/desktop/images/call.png" /></a>
+                            </div>
+                        </div>
+
+                    </li>
+                    <li>
+                        <div class="detail-main">
+                            <div class="detail-contact">
+                                <span>Miss. Ngọc: </span>
+                                <span>(098) 444 - 1944</span>
+                            </div>
+                            <div class="detail-icon">
+                                <a href="#" class="zalo-ic"><img src="https://vietnamtravel.net.vn/assets/desktop/images/zalo.png" /></a>
+                                <a href="#" class="skype-ic"><img src="https://vietnamtravel.net.vn/assets/desktop/images/skype.png" /></a>
+                                <a href="#" class="call-ic"><img src="https://vietnamtravel.net.vn/assets/desktop/images/call.png" /></a>
+                            </div>
+                        </div>
+
+                    </li>
+                    <li>
+                        <div class="detail-main">
+                            <div class="detail-contact">
+                                <span>Miss. Hằng: </span>
+                                <span>(0904) 577- 548</span>
+                            </div>
+                            <div class="detail-icon">
+                                <a href="#" class="zalo-ic"><img src="https://vietnamtravel.net.vn/assets/desktop/images/zalo.png" /></a>
+                                <a href="#" class="skype-ic"><img src="https://vietnamtravel.net.vn/assets/desktop/images/skype.png" /></a>
+                                <a href="#" class="call-ic"><img src="https://vietnamtravel.net.vn/assets/desktop/images/call.png" /></a>
+                            </div>
+                        </div>
+
+                    </li>
+                </ul>
+            </div>
+
+            <div class="handbook-list">
+                <h2>Cẩm nang du lịch</h2>
+                <ul>
+
+                    @foreach (var item in new DuLich_TTTN.Models.mapCamNang().DanhSach())
+                    {
+                        <li>
+                            <a href="~/CamNang/ChiTietCamNang?idChiTiet=@item.idChiTietCamNang&tieuDe=@item.TieuDe" style="font-size:14px;"><i class="ti-angle-double-right"></i> @item.TieuDe</a>
+                        </li>
+                    }
+                </ul>
+
+
+            </div>
+            <div class="handbook-list">
+                <h2>Tour liên quan</h2>
+                @foreach (var item in tourDuLich)
+                {
+                    <div class="container">
+                        <div class="col-12" style="position: relative;">
+                            <img src="@item.HinhAnh" class="main-img">
+                            <img src="~/Images/chao-he.png" class="summer">
+                            <img src="~/Images/new-icon.png" class="new-icon">
+                        </div>
+                        <div class="text-content">
+                            <div class="col-12">
+                                <h4>
+                                    <a href="#">
+                                        @item.TieuDe
+                                    </a>
+                                </h4>
+                            </div>
+
+                            <div class="group-calendar">
+                                <div class="col-6">
+                                    <i class="ti-calendar"></i>
+                                    <span>@item.LichDinhKy</span>
+                                </div>
+                                <div class="col-6">
+                                    <i class="ti-alarm-clock"></i>
+                                    <span>@item.SoNgayDiTour</span>
+                                </div>
+                            </div>
+                            <div class="group-localtion">
+                                <div class="col-6">
+                                    <i class="ti-location-pin"></i>
+                                    <span>@item.DiaDiem</span>
+                                </div>
+                                <div class="col-6">
+                                    <i class="ti-user"></i>
+                                    <span>@item.SoNguoiToiDa</span>
+                                </div>
+                            </div>
+
+                            <div class="note-attack">
+                                <div class="col-12">
+                                    <i class="ti-bell"></i>
+                                    <span>
+                                        @item.BaiViet
+                                    </span>
+                                </div>
+
+                            </div>
+                            <div class="group-book">
+                                <div class="col-6">
+                                    <span>@string.Format("{0:#,0.###}", item.GiaTour)</span>
+                                </div>
+                                <div class="col-6">
+                                    <a href="~/Home/ChiTietTour?tieuDe=@item.TieuDe&idChiTiet=@item.IdChiTietTour">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+
+        </div>
+
+
+    </div>
+</div>
+
+   
+  
+
+
+

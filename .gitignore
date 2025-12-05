@@ -1,0 +1,16 @@
+# 1. Tệp Cấu hình Chứa Connection Strings
+Web.config
+Web.*.config
+appsettings.json
+appsettings.Development.json
+# 2. Tệp Database Local
+*.mdf
+*.ldf
+*.sdf
+*.bak
+
+# 3. Tệp nhị phân và Tệp cấu hình IDE
+[Bb]in/
+[Oo]bj/
+.vs/
+*.suo

@@ -1,0 +1,102 @@
+﻿@model IEnumerable<DuLich_TTTN.Models.CamNangDuLich>
+
+@{
+    ViewBag.Title = "DanhSach";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var tourDuLich = new DuLich_TTTN.Models.mapTour().DanhSachTourGiaSoc();
+}
+
+<div class="col-12 handbook">
+    <div class="col-9">
+        <div class="detail">
+            @foreach (var item in Model)
+            {
+                <div class="col-12 item-pos">
+                    <div class="col-2">
+                        <img src=@item.HinhAnh style="width: 100%;height:120px;padding-right:10px" />
+                    </div>
+                    <div class="col-10">
+                        <div>
+                            <a href="~/CamNang/ChiTietCamNang?idChiTiet=@item.idChiTietCamNang&tieuDe=@item.TieuDe"><h4>@item.TieuDe</h4></a>
+                            <div style="line-height:1.5em;font-family:inherit;">
+                                <i class="ti-calendar"></i> <span>@item.NgayViet</span>
+                            </div>
+                            <a href="#">@item.TomTat</a>
+
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <div class="col-3">
+        <h3 style="text-transform: uppercase; font-size: 17px; font-weight: bold;
+      border-bottom: 1px solid #ef0b0b; padding-bottom: 10px; color: #07548e;">TOUR DU LỊCH NỔI BẬT</h3>
+
+        @foreach (var item in tourDuLich)
+        {
+            <div class="container">
+                <div class="col-12" style="position: relative;">
+                    <img src="@item.HinhAnh" class="main-img">
+                    <img src="~/Images/chao-he.png" class="summer">
+                    <img src="~/Images/new-icon.png" class="new-icon">
+                </div>
+                <div class="text-content">
+                    <div class="col-12">
+                        <h4>
+                            <a href="#">
+                                @item.TieuDe
+                            </a>
+                        </h4>
+                    </div>
+
+                    <div class="group-calendar">
+                        <div class="col-6">
+                            <i class="ti-calendar"></i>
+                            <span>@item.LichDinhKy</span>
+                        </div>
+                        <div class="col-6">
+                            <i class="ti-alarm-clock"></i>
+                            <span>@item.SoNgayDiTour</span>
+                        </div>
+                    </div>
+                    <div class="group-localtion">
+                        <div class="col-6">
+                            <i class="ti-location-pin"></i>
+                            <span>@item.DiaDiem</span>
+                        </div>
+                        <div class="col-6">
+                            <i class="ti-user"></i>
+                            <span>@item.SoNguoiToiDa</span>
+                        </div>
+                    </div>
+
+                    <div class="note-attack">
+                        <div class="col-12">
+                            <i class="ti-bell"></i>
+                            <span>
+                                @item.BaiViet
+                            </span>
+                        </div>
+
+                    </div>
+                    <div class="group-book">
+                        <div class="col-6">
+                            <span>@string.Format("{0:#,0.###}", item.GiaTour)</span>
+                        </div>
+                        <div class="col-6">
+                            <a href="~/Home/ChiTietTour?tieuDe=@item.TieuDe&idChiTiet=@item.IdChiTietTour">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</div>
+
+
+
+
